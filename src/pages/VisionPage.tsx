@@ -13,7 +13,6 @@ import {
   TrendingUp,
 } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { Nav } from '@/components/Nav'
 import { Footer } from '@/sections/Footer'
 import { Reveal, RevealGroup, RevealItem } from '@/components/Reveal'
 import { useDocumentMeta } from '@/lib/useDocumentMeta'
@@ -145,13 +144,10 @@ export function VisionPage() {
 
   return (
     <>
-      <div className="sticky top-0 z-50">
-        <Nav />
-      </div>
 
       <main className="relative min-h-screen overflow-x-clip bg-white">
         {/* ── HERO ─────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-[#EAF5F3] via-[#F5FAF9] to-white pb-16 pt-4 md:pb-24 md:pt-6">
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#EAF5F3] via-[#F5FAF9] to-white pb-8 pt-4 md:pb-10 md:pt-6">
           <div className="grain" />
           {/* subtle atmospheric radial glows */}
           <div
@@ -268,7 +264,7 @@ export function VisionPage() {
         </section>
 
         {/* ── 5-YEAR HORIZON STRIP ─────────────────────────────────────── */}
-        <section className="border-y border-plum/8 bg-white py-12">
+        <section className="bg-white py-6 md:py-8">
           <div className="container-wise">
             <RevealGroup className="grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
               {HORIZON_STATS.map((stat) => (
@@ -291,7 +287,7 @@ export function VisionPage() {
         </section>
 
         {/* ── BEYOND TRAINING / THREE SHIFTS ───────────────────────────── */}
-        <section className="bg-white py-16 md:py-24">
+        <section className="bg-white py-8 md:py-12">
           <div className="container-wise">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
               {/* Sticky narrative column */}
@@ -374,7 +370,7 @@ export function VisionPage() {
         </section>
 
         {/* ── FIVE ENABLERS BENTO GRID ─────────────────────────────────── */}
-        <section className="bg-[#FAF6F2] py-16 md:py-24">
+        <section className="bg-[#FAF6F2] py-8 md:py-12">
           <div className="container-wise">
             <Reveal>
               <div className="mx-auto max-w-2xl text-center">
@@ -423,7 +419,7 @@ export function VisionPage() {
         </section>
 
         {/* ── TWO FLIGHTPATHS, ONE VISION ──────────────────────────────── */}
-        <section className="bg-white py-16 md:py-24">
+        <section className="bg-white py-8 md:py-12">
           <div className="container-wise">
             <Reveal>
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -493,7 +489,7 @@ export function VisionPage() {
         </section>
 
         {/* ── BOTTOM EDITORIAL CTA ─────────────────────────────────────── */}
-        <section className="bg-white pb-20 md:pb-28">
+        <section className="bg-white pb-12 pt-4 md:pb-16">
           <div className="container-wise">
             <Reveal>
               <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2320] via-[#103633] to-[#154a47] px-7 py-12 text-white shadow-card-hover md:px-14 md:py-16">

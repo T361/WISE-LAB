@@ -33,7 +33,7 @@ export function BecomeAMentor() {
   return (
     <section
       id="become-a-mentor"
-      className="relative bg-white overflow-hidden pt-6 pb-24 md:pt-8 md:pb-32"
+      className="relative bg-white overflow-hidden pt-6 pb-14 md:pt-8 md:pb-20"
     >
       {/* removed grain for pure white bg */}
       <div className="container-wise relative">

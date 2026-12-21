@@ -244,14 +244,14 @@ function StrokeTypedText() {
    ============================================================ */
 
 const HERO_HIGHLIGHTS = [
-  { value: '1,000', label: 'Women Trained', sub: 'Over 5 Years', color: '#6C1D7A' },
-  { value: 'PKR 2M', label: 'Startup Grant', sub: 'Per Selected Startup', color: '#2C7A70' },
-  { value: 'All', label: 'Regions', sub: 'Nationwide Reach', color: '#D97736' },
+  { value: '1,000', label: 'Women Trained', sub: 'Over 5 Years', color: '#E9D5FF' },
+  { value: 'PKR 2M', label: 'Startup Grant', sub: 'Per Selected Startup', color: '#5EEAD4' },
+  { value: 'All', label: 'Regions', sub: 'Nationwide Reach', color: '#FFAB91' },
 ]
 
 export function PMBanner() {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-b from-[#FAF7FC] via-white to-white pt-8 pb-14 md:pt-12 md:pb-20 lg:py-16">
+    <section className="relative isolate overflow-hidden pt-8 pb-14 md:pt-12 md:pb-20 lg:py-16">
       {/* Subtle architectural dot-grid backdrop */}
       <div
         aria-hidden="true"
@@ -289,10 +289,9 @@ export function PMBanner() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#6C1D7A]/15 bg-white/85 px-4 py-1.5 shadow-sm backdrop-blur-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 backdrop-blur-xl shadow-[0_8px_24px_-8px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.28)]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#6C1D7A]" />
-              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6C1D7A]">
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-white/90">
                 Women Innovation &amp; Startup Empowerment Lab
               </span>
             </motion.div>
@@ -301,11 +300,11 @@ export function PMBanner() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-5 font-display text-[clamp(2.65rem,5.5vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-black"
+              className="mt-5 font-display text-[clamp(2.65rem,5.5vw,4.5rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-white"
             >
               <span className="block">Her Idea.</span>
               <span className="mt-1 block">
-                Her <span className="text-[#6C1D7A]">Enterprise.</span>
+                Her <span className="text-[#FFAB91]">Enterprise.</span>
               </span>
             </motion.h1>
 
@@ -313,12 +312,12 @@ export function PMBanner() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 max-w-xl border-l-2 border-[#2C7A70] pl-4 text-left"
+              className="mt-6 max-w-xl rounded-2xl border border-white/20 bg-white/[0.08] p-4 text-left backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]"
             >
-              <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#2C7A70]">
+              <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5EEAD4]">
                 The Mission
               </span>
-              <p className="mt-1.5 text-[15.5px] leading-relaxed text-black/70 md:text-[16.5px]">
+              <p className="mt-1.5 text-[15.5px] leading-relaxed text-white/85 md:text-[16.5px]">
                 Pakistan&apos;s premier physical incubation center designed exclusively for women
                 building high-growth startups and sustainable MSMEs.
               </p>
@@ -334,17 +333,17 @@ export function PMBanner() {
                 href="https://redmarker.io/apply"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#6C1D7A] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#6C1D7A]/25 transition-all hover:-translate-y-0.5 hover:bg-[#581664] hover:shadow-xl hover:shadow-[#6C1D7A]/35"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-[#FF8A65] hover:shadow-xl hover:shadow-[#FF8A65]/35"
               >
                 Apply Now
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </a>
               <a
                 href="#hero"
-                className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/90 px-6 py-3.5 text-sm font-semibold text-black shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#2C7A70]/40 hover:bg-[#F6FAF9]"
+                className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-all hover:-translate-y-0.5 hover:border-[#5EEAD4]/50 hover:bg-white/15"
               >
                 Explore Programs
-                <ArrowDownRight className="h-4 w-4 text-[#2C7A70] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                <ArrowDownRight className="h-4 w-4 text-[#5EEAD4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </a>
             </motion.div>
 
@@ -352,7 +351,7 @@ export function PMBanner() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 grid w-full max-w-xl grid-cols-3 divide-x divide-black/10 rounded-2xl border border-black/[0.07] bg-white/90 py-4 shadow-[0_12px_32px_-14px_rgba(74,46,61,0.12)] backdrop-blur-sm"
+              className="mt-8 grid w-full max-w-xl grid-cols-3 divide-x divide-white/15 rounded-2xl border border-white/25 bg-white/[0.09] py-4 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.32)]"
             >
               {HERO_HIGHLIGHTS.map((item) => (
                 <div key={item.label} className="flex flex-col items-center px-2 text-center sm:px-4">
@@ -362,10 +361,10 @@ export function PMBanner() {
                   >
                     <CountUp value={item.value} />
                   </span>
-                  <span className="mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-black/75 sm:text-xs">
+                  <span className="mt-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/90 sm:text-xs">
                     {item.label}
                   </span>
-                  <span className="mt-0.5 hidden text-[11px] text-black/50 sm:block">
+                  <span className="mt-0.5 hidden text-[11px] text-white/65 sm:block">
                     {item.sub}
                   </span>
                 </div>
@@ -392,8 +391,8 @@ export function PMBanner() {
               />
 
               {/* Showcase card */}
-              <div className="overflow-hidden rounded-[26px] border border-black/[0.08] bg-white p-3 shadow-[0_24px_60px_-15px_rgba(74,46,61,0.16)]">
-                <div className="overflow-hidden rounded-[18px] bg-[#f4f1f5]">
+              <div className="overflow-hidden rounded-[26px] border border-white/25 bg-white/[0.10] p-3 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.35)]">
+                <div className="overflow-hidden rounded-[18px] bg-white/10">
                   <img
                     alt="Prime Minister"
                     className="block aspect-[4/4.1] w-full object-cover object-top"
@@ -401,14 +400,13 @@ export function PMBanner() {
                   />
                 </div>
 
-                <div className="mt-3 rounded-[16px] border border-[#2C7A70]/15 bg-gradient-to-r from-[#F5FAF9] to-[#FAF7FB] px-4 py-3.5">
+                <div className="mt-3 rounded-[16px] border border-white/20 bg-white/[0.08] px-4 py-3.5 backdrop-blur-md">
                   <div className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#2C7A70]" />
-                    <span className="font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-[#2C7A70]">
+                    <span className="font-sans text-[10px] font-bold uppercase tracking-[0.15em] text-[#5EEAD4]">
                       National Flagship Initiative
                     </span>
                   </div>
-                  <p className="mt-1.5 font-sans text-[12px] leading-relaxed text-black/75">
+                  <p className="mt-1.5 font-sans text-[12px] leading-relaxed text-white/80">
                     Under vision of the Honourable PM of Pakistan, Women Innovation &amp; Startup
                     Empowerment (WISE) Lab is designed &amp; funded by Ministry of IT &amp; Telecom
                     and Ignite.
@@ -419,12 +417,6 @@ export function PMBanner() {
           </motion.div>
         </div>
       </div>
-
-      {/* Subtle bottom divider */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-black/10 to-transparent"
-      />
     </section>
   )
 }

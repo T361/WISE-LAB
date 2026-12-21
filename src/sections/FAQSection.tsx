@@ -51,10 +51,10 @@ function FAQAccordionItem({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
+      className={`overflow-hidden rounded-2xl border backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 ${
         isOpen
-          ? 'border-plum/20 bg-plum/[0.03] shadow-sm'
-          : 'border-plum/10 bg-white hover:border-plum/20'
+          ? 'border-[#5EEAD4]/40 bg-white/[0.13] shadow-[0_16px_40px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.35)]'
+          : 'border-white/20 bg-white/[0.08] shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] hover:border-white/35 hover:bg-white/[0.11]'
       }`}
     >
       <button
@@ -62,14 +62,16 @@ function FAQAccordionItem({
         aria-expanded={isOpen}
         aria-controls={`faq-home-panel-${index}`}
         onClick={onToggle}
-        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal/50 focus-visible:ring-offset-1"
+        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5EEAD4]/50 focus-visible:ring-offset-1"
       >
-        <span className="font-display text-[17px] font-semibold leading-snug text-plum">
+        <span className="font-display text-[17px] font-semibold leading-snug text-white">
           {item.question}
         </span>
         <span
-          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-            isOpen ? 'bg-teal text-white' : 'bg-plum/10 text-plum'
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+            isOpen
+              ? 'border-[#5EEAD4]/40 bg-[#2C7A70] text-white'
+              : 'border-white/20 bg-white/10 text-white'
           }`}
         >
           {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
@@ -88,7 +90,7 @@ function FAQAccordionItem({
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="px-6 pb-6 text-[15px] leading-relaxed text-plum/70">{item.answer}</p>
+            <p className="px-6 pb-6 text-[15px] leading-relaxed text-white/80">{item.answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -104,36 +106,26 @@ export function FAQSection() {
   return (
     <section
       id="faqs"
-      className="relative overflow-hidden bg-white py-24 md:py-32 border-t border-plum/10"
+      className="relative overflow-hidden py-10 md:py-14"
     >
-      {/* Decorative blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-teal/8 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 bottom-0 h-[400px] w-[400px] rounded-full bg-coral/8 blur-3xl"
-      />
-
       <div className="container-wise relative">
         {/* Header */}
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="eyebrow tracking-wide">Have Questions?</p>
-              <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.03] text-black">
+              <p className="eyebrow tracking-wide text-[#5EEAD4]">Have Questions?</p>
+              <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,3.6rem)] font-bold leading-[1.03] text-white">
                 Frequently Asked{' '}
-                <span className="text-teal">Questions</span>
+                <span className="text-[#5EEAD4]">Questions</span>
               </h2>
-              <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-plum/65">
+              <p className="mt-4 max-w-lg text-[17px] leading-relaxed text-white/75">
                 Everything you need to know about WISE Lab from eligibility to grants to how to apply.
               </p>
             </div>
 
             <Link
               to="/faqs"
-              className="hidden md:inline-flex shrink-0 items-center gap-2 rounded-full border border-plum/20 px-6 py-2.5 text-sm font-semibold text-plum transition-colors hover:bg-plum/[0.04]"
+              className="hidden md:inline-flex shrink-0 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-colors hover:bg-white/20"
             >
               View all FAQs
               <ArrowUpRight className="h-4 w-4" />
@@ -163,7 +155,7 @@ export function FAQSection() {
         <Reveal delay={0.15}>
           <Link
             to="/faqs"
-            className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full border border-plum/20 px-6 py-3 text-sm font-semibold text-plum transition-colors hover:bg-plum/[0.04] md:hidden"
+            className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-colors hover:bg-white/20 md:hidden"
           >
             View all FAQs
             <ArrowUpRight className="h-4 w-4" />

@@ -33,7 +33,7 @@ export function GlobalHappenings() {
   ).slice(0, 4) // Show top 4 posts
 
   return (
-    <section id="happenings" className="relative overflow-hidden bg-white py-24 md:py-32 border-t border-plum/10">
+    <section id="happenings" className="relative overflow-hidden bg-white py-24 md:py-32">
       <div className="container-wise relative mx-auto max-w-6xl">
         <Reveal>
           {/* Breadcrumb & Title row */}

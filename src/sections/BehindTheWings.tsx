@@ -19,7 +19,7 @@ export function BehindTheWings() {
   return (
     <section
       id="behind-the-wings"
-      className="relative overflow-hidden bg-white pt-6 pb-24 md:pt-8 md:pb-32"
+      className="relative overflow-hidden bg-white pt-6 pb-14 md:pt-8 md:pb-20"
     >
       <div className="container-wise relative">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
@@ -50,9 +50,9 @@ export function BehindTheWings() {
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-                  className="flex-1 w-full group flex flex-col overflow-hidden rounded-3xl border border-plum/10 shadow-card"
+                  className="flex-1 w-full group flex flex-col overflow-hidden rounded-3xl border border-white/25 bg-white/[0.09] backdrop-blur-2xl backdrop-saturate-150 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.3)]"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden bg-plum/5">
+                  <div className="relative aspect-square w-full overflow-hidden bg-white/10">
                     <img
                       src={member.imageUrl}
                       alt={member.name}
@@ -60,7 +60,7 @@ export function BehindTheWings() {
                       loading="lazy"
                     />
                   </div>
-                  <div className="flex flex-1 flex-col bg-white p-6">
+                  <div className="flex flex-1 flex-col bg-transparent p-6">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0 flex-1">
                         <h3 className="font-display text-xl font-bold text-plum">{member.name}</h3>

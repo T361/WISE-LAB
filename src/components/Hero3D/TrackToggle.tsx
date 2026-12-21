@@ -23,9 +23,9 @@ const OPTIONS: Option[] = [
     kicker: 'Startup Incubation',
     title: 'Incubation',
     lead: 'A structured six-month programme for women-led, technology-enabled startups ready to validate, strengthen, launch, or scale.',
-    primary: '#2e7d7b',
-    soft: 'rgba(46,125,123,0.12)',
-    ink: '#0f3d3b',
+    primary: '#5EEAD4',
+    soft: 'rgba(44,122,112,0.28)',
+    ink: '#CCFBF1',
     Icon: Rocket,
   },
   {
@@ -34,9 +34,9 @@ const OPTIONS: Option[] = [
     kicker: 'MSME Training',
     title: 'Micro-Entrepreneurship',
     lead: 'A nationwide capacity-building programme for women running micro, small, home-based, or early-stage businesses.',
-    primary: '#d1701f',
-    soft: 'rgba(232,130,60,0.14)',
-    ink: '#5a2e0c',
+    primary: '#FFAB91',
+    soft: 'rgba(255,138,101,0.24)',
+    ink: '#FFE4D6',
     Icon: Sprout,
   },
 ]
@@ -81,15 +81,15 @@ export function TrackToggle({ className }: { className?: string }) {
             whileTap={{ scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 400, damping: 26 }}
             className={cn(
-              'group relative flex-1 overflow-hidden rounded-2xl border px-5 py-4 text-left transition-colors duration-500',
+              'group relative flex-1 overflow-hidden rounded-2xl border px-5 py-4 text-left backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-500',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent'
             )}
             style={{
-              borderColor: active ? opt.primary : 'rgba(74,46,61,0.16)',
-              background: active ? opt.soft : 'rgba(255,255,255,0.55)',
+              borderColor: active ? opt.primary : 'rgba(255,255,255,0.25)',
+              background: active ? opt.soft : 'rgba(255,255,255,0.09)',
               boxShadow: active
-                ? `0 18px 44px -18px ${opt.primary}`
-                : '0 8px 24px -18px rgba(74,46,61,0.4)',
+                ? `0 18px 44px -18px ${opt.primary}, inset 0 1px 0 rgba(255,255,255,0.35)`
+                : '0 16px 40px -14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.3)',
             }}
           >
             {/* active accent bar */}
@@ -104,8 +104,8 @@ export function TrackToggle({ className }: { className?: string }) {
               <span
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors duration-500"
                 style={{
-                  background: active ? opt.primary : 'rgba(74,46,61,0.06)',
-                  color: active ? '#fff' : opt.ink,
+                  background: active ? opt.primary : 'rgba(255,255,255,0.14)',
+                  color: active ? '#132425' : opt.ink,
                 }}
               >
                 <opt.Icon className="h-5 w-5" strokeWidth={1.6} />
@@ -118,23 +118,23 @@ export function TrackToggle({ className }: { className?: string }) {
                   >
                     {opt.index}
                   </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-plum/50">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
                     {opt.kicker}
                   </span>
                 </div>
                 <div className="mt-0.5 flex items-center gap-1.5">
                   <span
                     className="font-display text-lg font-semibold leading-tight"
-                    style={{ color: active ? opt.ink : '#4A2E3D' }}
+                    style={{ color: active ? opt.ink : '#FFFFFF' }}
                   >
                     {opt.title}
                   </span>
                   <ArrowUpRight
                     className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    style={{ color: opt.primary, opacity: active ? 1 : 0.5 }}
+                    style={{ color: opt.primary, opacity: active ? 1 : 0.7 }}
                   />
                 </div>
-                <p className="mt-0.5 text-[13px] text-plum/55">
+                <p className="mt-0.5 text-[13px] text-white/75">
                   {opt.lead}
                 </p>
               </div>

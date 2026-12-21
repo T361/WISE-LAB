@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import { Nav } from '@/components/Nav'
 import { Footer } from '@/sections/Footer'
 import { BehindTheWings } from '@/sections/BehindTheWings'
 import { useDocumentMeta } from '@/lib/useDocumentMeta'
@@ -20,9 +19,6 @@ export function BehindTheWingsPage() {
 
   return (
     <>
-      <div className="sticky top-0 z-50">
-        <Nav />
-      </div>
       <main className="relative min-h-screen bg-white">
         <div className="container-wise pt-4 md:pt-5">
           <Link

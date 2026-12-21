@@ -1,6 +1,7 @@
 export const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '/' },
   { id: 'programs', label: 'Programs', href: null },
+  { id: 'startups', label: 'Startups', href: '/startups' },
   // { id: 'testimonials', label: 'Founder Stories' },
   { id: 'our-partners', label: 'Our Partners', href: '/our-partners' },
   { id: 'happenings', label: 'Happenings', href: null },

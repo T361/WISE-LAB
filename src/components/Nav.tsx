@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils'
 
 export function Nav() {
   const { pathname } = useLocation()
+  const progressRef = useRef<HTMLDivElement>(null)
 
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -25,11 +26,44 @@ export function Nav() {
   const happeningsRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 72)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const doc = document.scrollingElement || document.documentElement
+      const y = window.scrollY || doc.scrollTop || document.body.scrollTop
+      const max = Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight
+      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`
+      if (progressRef.current) progressRef.current.style.opacity = p > 0 ? '1' : '0'
+      setScrolled(y > 72)
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', schedule, { passive: true })
+    document.addEventListener('scroll', schedule, { passive: true, capture: true })
+    window.addEventListener('resize', schedule)
+    const interval = window.setInterval(schedule, 200)
+    const ro = new ResizeObserver(schedule)
+    ro.observe(document.body)
+    return () => {
+      window.removeEventListener('scroll', schedule)
+      document.removeEventListener('scroll', schedule, true)
+      window.clearInterval(interval)
+      window.removeEventListener('resize', schedule)
+      ro.disconnect()
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [pathname])
+
+  // Close dropdowns and mobile drawer when navigating to a new route
+  useEffect(() => {
+    setProgramsOpen(false)
+    setAboutUsOpen(false)
+    setHappeningsOpen(false)
+    setMenuOpen(false)
+  }, [pathname])
 
   // Close programs dropdown on outside click
   useEffect(() => {
@@ -91,7 +125,7 @@ export function Nav() {
     menuButtonRef.current?.focus()
   }
 
-  const lightText = false
+  const lightText = true
 
   /** True if this nav link's page-route matches the current pathname */
   function isActivePage(href: string | null) {
@@ -100,15 +134,12 @@ export function Nav() {
   }
 
   return (
-    <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+    <header
       className={cn(
-        'border-b border-[#2E8C8A] shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-colors duration-500',
+        'relative border-b border-white/20 [transform:translateZ(0)] backdrop-blur-2xl backdrop-saturate-150 transition-colors duration-500 shadow-[0_10px_32px_-8px_rgba(0,0,0,0.45),inset_0_-1px_0_rgba(255,255,255,0.18)]',
         scrolled
-          ? 'bg-white/80 backdrop-blur-xl'
-          : 'bg-white/80 backdrop-blur-xl'
+          ? 'bg-gradient-to-r from-[#1B101E]/90 via-[#123234]/90 to-[#24131E]/90'
+          : 'bg-gradient-to-r from-[#1D1120]/80 via-[#133638]/80 to-[#261420]/80'
       )}
     >
       <nav className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-x-4 px-6 py-2 md:px-10 xl:py-2 2xl:gap-x-6">
@@ -119,11 +150,11 @@ export function Nav() {
             aria-label="WISE Lab home"
             className="flex items-center gap-3 shrink-0"
           >
-            <img src="/wise-lab-logo-320h.webp" alt="WISE Lab" className="h-[40px] w-auto sm:h-[48px] xl:h-[58px] 2xl:h-[66px] object-contain origin-left" />
+            <img src="/NavBar%20Logo/WISE_white-05.webp" alt="WISE Lab" className="h-[42px] w-auto sm:h-[48px] xl:h-[56px] 2xl:h-[62px] -my-1.5 object-contain origin-left" />
           </Link>
 
           {/* Desktop links */}
-          <div className="hidden xl:flex xl:items-center xl:flex-nowrap xl:gap-x-4 2xl:gap-x-5 mt-4">
+          <div className="hidden xl:flex xl:items-center xl:flex-nowrap xl:gap-x-4 2xl:gap-x-5 mt-1.5">
             <div className="flex flex-nowrap gap-x-4 2xl:gap-x-5">
               {NAV_LINKS.map((l) => {
                 // Home — always go to "/"
@@ -138,7 +169,7 @@ export function Nav() {
                           ? 'text-white/85 hover:text-white hover:bg-white/10'
                           : 'text-black hover:text-black hover:bg-black/5',
                         pathname === '/' && !window.location.hash &&
-                          (lightText ? 'text-white bg-white/20 shadow-sm' : 'text-black bg-black/10 shadow-sm')
+                        (lightText ? 'text-white bg-white/20 shadow-sm' : 'text-black bg-black/10 shadow-sm')
                       )}
                     >
                       {l.label}
@@ -171,9 +202,9 @@ export function Nav() {
                             ? 'text-white/85 hover:text-white hover:bg-white/10'
                             : 'text-black hover:text-black hover:bg-black/5',
                           (isProgramsActive || programsOpen) &&
-                            (lightText
-                              ? 'text-white bg-white/20 shadow-sm'
-                              : 'text-black bg-black/10 shadow-sm')
+                          (lightText
+                            ? 'text-white bg-white/20 shadow-sm'
+                            : 'text-black bg-black/10 shadow-sm')
                         )}
                       >
                         {l.label}
@@ -192,7 +223,7 @@ export function Nav() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 6, scale: 0.97 }}
                             transition={{ duration: 0.18, ease: 'easeOut' }}
-                            className="absolute left-0 top-full mt-2 z-50 min-w-[210px] rounded-2xl border border-plum/10 bg-white p-1.5 shadow-xl shadow-plum/10"
+                            className="absolute left-0 top-full mt-2 z-50 min-w-[210px] rounded-2xl border border-white/25 bg-[#1B1320]/90 p-1.5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)]"
                           >
                             {PROGRAMS_DROPDOWN.map((item) => (
                               <Link
@@ -200,8 +231,8 @@ export function Nav() {
                                 to={item.href}
                                 onClick={() => setProgramsOpen(false)}
                                 className={cn(
-                                  "block rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-plum/5",
-                                  pathname.startsWith(item.href) ? "text-[#FF8A65] bg-plum/5 font-semibold" : "text-plum"
+                                  "block rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-white/10 hover:text-white",
+                                  pathname.startsWith(item.href) ? "text-[#FFAB91] bg-white/15 font-semibold" : "text-white/85"
                                 )}
                               >
                                 {item.label}
@@ -240,9 +271,9 @@ export function Nav() {
                             ? 'text-white/85 hover:text-white hover:bg-white/10'
                             : 'text-black hover:text-black hover:bg-black/5',
                           (isAboutUsActive || aboutUsOpen) &&
-                            (lightText
-                              ? 'text-white bg-white/20 shadow-sm'
-                              : 'text-black bg-black/10 shadow-sm')
+                          (lightText
+                            ? 'text-white bg-white/20 shadow-sm'
+                            : 'text-black bg-black/10 shadow-sm')
                         )}
                       >
                         {l.label}
@@ -261,7 +292,7 @@ export function Nav() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 6, scale: 0.97 }}
                             transition={{ duration: 0.18, ease: 'easeOut' }}
-                            className="absolute left-0 top-full mt-2 z-50 min-w-[200px] rounded-2xl border border-plum/10 bg-white p-1.5 shadow-xl shadow-plum/10"
+                            className="absolute left-0 top-full mt-2 z-50 min-w-[200px] rounded-2xl border border-white/25 bg-[#1B1320]/90 p-1.5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)]"
                           >
                             {ABOUT_US_DROPDOWN.map((item) => (
                               <Link
@@ -269,8 +300,8 @@ export function Nav() {
                                 to={item.href}
                                 onClick={() => setAboutUsOpen(false)}
                                 className={cn(
-                                  "block rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-plum/5",
-                                  pathname.startsWith(item.href) ? "text-[#FF8A65] bg-plum/5 font-semibold" : "text-plum"
+                                  "block rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-white/10 hover:text-white",
+                                  pathname.startsWith(item.href) ? "text-[#FFAB91] bg-white/15 font-semibold" : "text-white/85"
                                 )}
                               >
                                 {item.label}
@@ -309,9 +340,9 @@ export function Nav() {
                             ? 'text-white/85 hover:text-white hover:bg-white/10'
                             : 'text-black hover:text-black hover:bg-black/5',
                           (isHappeningsActive || happeningsOpen) &&
-                            (lightText
-                              ? 'text-white bg-white/20 shadow-sm'
-                              : 'text-black bg-black/10 shadow-sm')
+                          (lightText
+                            ? 'text-white bg-white/20 shadow-sm'
+                            : 'text-black bg-black/10 shadow-sm')
                         )}
                       >
                         {l.label}
@@ -330,7 +361,7 @@ export function Nav() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: 6, scale: 0.97 }}
                             transition={{ duration: 0.18, ease: 'easeOut' }}
-                            className="absolute left-0 top-full mt-2 z-50 min-w-[190px] rounded-2xl border border-plum/10 bg-white p-1.5 shadow-xl shadow-plum/10"
+                            className="absolute left-0 top-full mt-2 z-50 min-w-[190px] rounded-2xl border border-white/25 bg-[#1B1320]/90 p-1.5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.25)]"
                           >
                             {HAPPENINGS_DROPDOWN.map((item) => (
                               <Link
@@ -338,8 +369,8 @@ export function Nav() {
                                 to={item.href}
                                 onClick={() => setHappeningsOpen(false)}
                                 className={cn(
-                                  "block rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-plum/5",
-                                  pathname.startsWith(item.href) ? "text-[#FF8A65] bg-plum/5 font-semibold" : "text-plum"
+                                  "block rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors hover:bg-white/10 hover:text-white",
+                                  pathname.startsWith(item.href) ? "text-[#FFAB91] bg-white/15 font-semibold" : "text-white/85"
                                 )}
                               >
                                 {item.label}
@@ -377,10 +408,10 @@ export function Nav() {
 
         {/* Right side: Logos + Mobile / tablet menu trigger */}
         <div className="flex items-center gap-3 sm:gap-4 xl:gap-6">
-          <div className="flex items-center gap-4 sm:gap-5 xl:gap-6">
-            <img src="/Ministry-03.webp" alt="Ministry" className="h-[100px] sm:h-[123px] xl:h-[134px] 2xl:h-[156px] -my-[32px] sm:-my-[39px] xl:-my-[43px] 2xl:-my-[50px] w-auto object-contain max-w-none" />
-            <div className={cn("w-[1.5px] h-5 sm:h-7 xl:h-9 rounded-full transition-colors", lightText ? "bg-white/30" : "bg-plum/20")} />
-            <img src="/Ignite-06.webp" alt="Ignite" className="h-[79px] sm:h-[97px] xl:h-[105px] 2xl:h-[123px] -my-[21px] sm:-my-[26px] xl:-my-[28px] 2xl:-my-[33px] w-auto object-contain max-w-none" />
+          <div className="flex items-center gap-2 sm:gap-2.5 xl:gap-3">
+            <img src="/NavBar%20Logo/Ministry_White-02.webp" alt="Ministry" className="h-[85px] sm:h-[104px] xl:h-[114px] 2xl:h-[132px] -my-[27px] sm:-my-[33px] xl:-my-[36px] 2xl:-my-[42px] -translate-y-1 w-auto object-contain max-w-none" />
+            <div className="w-[1.5px] h-5 sm:h-7 xl:h-9 rounded-full bg-white/30" />
+            <img src="/NavBar%20Logo/Ignite_White-01.webp" alt="Ignite" className="h-[67px] sm:h-[82px] xl:h-[89px] 2xl:h-[104px] -my-[18px] sm:-my-[22px] xl:-my-[24px] 2xl:-my-[28px] w-auto object-contain max-w-none" />
           </div>
 
           <button
@@ -390,12 +421,7 @@ export function Nav() {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
-            className={cn(
-              'flex h-11 w-11 shrink-0 items-center justify-center transition-colors xl:hidden',
-              lightText
-                ? 'text-white'
-                : 'text-plum'
-            )}
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 xl:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -407,267 +433,276 @@ export function Nav() {
         <AnimatePresence>
           {menuOpen && (
             <div className="xl:hidden">
-            <motion.div
-              key="backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={closeMenu}
-              className="fixed inset-0 z-[60] bg-plum/50 backdrop-blur-sm"
-            />
-            <motion.div
-              key="panel"
-              id="mobile-nav-drawer"
-              role="dialog"
-              aria-modal="true"
-              aria-label="WISE Lab navigation"
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 34 }}
-              className="fixed right-0 top-0 z-[70] flex h-[100dvh] w-[84%] max-w-sm flex-col border-l border-plum/10 bg-white shadow-2xl"
-            >
-              <div className="flex items-center justify-between px-6 py-4">
-                <img src="/wise-lab-logo-320h.webp" alt="WISE Lab" className="h-16 w-auto object-contain" />
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={closeMenu}
-                  aria-label="Close menu"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center text-plum transition-colors"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
+              <motion.div
+                key="backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                onClick={closeMenu}
+                className="fixed inset-0 z-[60] bg-[#120A14]/70 backdrop-blur-md"
+              />
+              <motion.div
+                key="panel"
+                id="mobile-nav-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label="WISE Lab navigation"
+                initial={{ x: '100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '100%' }}
+                transition={{ type: 'spring', stiffness: 320, damping: 34 }}
+                className="fixed right-0 top-0 z-[70] flex h-[100dvh] w-[84%] max-w-sm flex-col border-l border-white/25 bg-gradient-to-b from-[#1E1222]/95 via-[#133235]/95 to-[#24131E]/95 text-white backdrop-blur-2xl backdrop-saturate-150 shadow-2xl"
+              >
+                <div className="flex items-center justify-between px-6 py-4">
+                  <img src="/NavBar%20Logo/WISE_white-05.webp" alt="WISE Lab" className="h-20 w-auto object-contain" />
+                  <button
+                    ref={closeButtonRef}
+                    type="button"
+                    onClick={closeMenu}
+                    aria-label="Close menu"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
 
-              <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 pb-4">
-                {NAV_LINKS.map((l) => {
-                  // Home
-                  if (l.id === 'home') {
+                <div className="flex flex-1 flex-col gap-1 overflow-y-auto px-4 pb-4">
+                  {NAV_LINKS.map((l) => {
+                    // Home
+                    if (l.id === 'home') {
+                      return (
+                        <Link
+                          key={l.id}
+                          to="/"
+                          onClick={closeMenu}
+                          className={cn(
+                            'rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
+                            pathname === '/'
+                              ? 'bg-white/15 text-white'
+                              : 'text-white/80 hover:bg-white/10 hover:text-white'
+                          )}
+                        >
+                          {l.label}
+                        </Link>
+                      )
+                    }
+
+                    // Programs → accordion in mobile
+                    if (l.id === 'programs') {
+                      const isProgramsActive =
+                        pathname.startsWith('/incubation') ||
+                        pathname.startsWith('/micro-entrepreneurship')
+                      return (
+                        <div key="programs-mobile">
+                          <button
+                            type="button"
+                            onClick={() => setMobileProgramsOpen((o) => !o)}
+                            className={cn(
+                              'w-full flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
+                              isProgramsActive || mobileProgramsOpen
+                                ? 'bg-white/15 text-white'
+                                : 'text-white/80 hover:bg-white/10 hover:text-white'
+                            )}
+                          >
+                            {l.label}
+                            <ChevronDown
+                              className={cn(
+                                'h-4 w-4 transition-transform duration-200 text-white/60',
+                                mobileProgramsOpen && 'rotate-180'
+                              )}
+                            />
+                          </button>
+
+                          <AnimatePresence>
+                            {mobileProgramsOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.22, ease: 'easeOut' }}
+                                className="overflow-hidden"
+                              >
+                                <div className="flex flex-col gap-0.5 pl-3 pt-1 pb-1">
+                                  {PROGRAMS_DROPDOWN.map((item) => (
+                                    <Link
+                                      key={item.href}
+                                      to={item.href}
+                                      onClick={closeMenu}
+                                      className={cn(
+                                        "block rounded-xl px-3 py-2 text-[14px] font-medium transition-colors hover:bg-white/10",
+                                        pathname.startsWith(item.href)
+                                          ? "text-[#FFAB91] font-semibold"
+                                          : "text-white/80 hover:text-white"
+                                      )}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      )
+                    }
+
+                    // About Us → accordion in mobile
+                    if (l.id === 'about-us') {
+                      const isAboutUsActive =
+                        pathname.startsWith('/behind-the-wings') ||
+                        pathname.startsWith('/become-a-mentor') ||
+                        pathname.startsWith('/connect')
+                      return (
+                        <div key="about-us-mobile">
+                          <button
+                            type="button"
+                            onClick={() => setMobileAboutUsOpen((o) => !o)}
+                            className={cn(
+                              'w-full flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
+                              isAboutUsActive || mobileAboutUsOpen
+                                ? 'bg-white/15 text-white'
+                                : 'text-white/80 hover:bg-white/10 hover:text-white'
+                            )}
+                          >
+                            {l.label}
+                            <ChevronDown
+                              className={cn(
+                                'h-4 w-4 transition-transform duration-200 text-white/60',
+                                mobileAboutUsOpen && 'rotate-180'
+                              )}
+                            />
+                          </button>
+
+                          <AnimatePresence>
+                            {mobileAboutUsOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.22, ease: 'easeOut' }}
+                                className="overflow-hidden"
+                              >
+                                <div className="flex flex-col gap-0.5 pl-3 pt-1 pb-1">
+                                  {ABOUT_US_DROPDOWN.map((item) => (
+                                    <Link
+                                      key={item.href}
+                                      to={item.href}
+                                      onClick={closeMenu}
+                                      className={cn(
+                                        "block rounded-xl px-3 py-2 text-[14px] font-medium transition-colors hover:bg-white/10",
+                                        pathname.startsWith(item.href)
+                                          ? "text-[#FFAB91] font-semibold"
+                                          : "text-white/80 hover:text-white"
+                                      )}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      )
+                    }
+
+                    // Happenings → accordion in mobile
+                    if (l.id === 'happenings') {
+                      const isHappeningsActive =
+                        pathname.startsWith('/events') ||
+                        pathname.startsWith('/blog') ||
+                        pathname.startsWith('/happenings')
+                      return (
+                        <div key="happenings-mobile">
+                          <button
+                            type="button"
+                            onClick={() => setMobileHappeningsOpen((o) => !o)}
+                            className={cn(
+                              'w-full flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
+                              isHappeningsActive || mobileHappeningsOpen
+                                ? 'bg-white/15 text-white'
+                                : 'text-white/80 hover:bg-white/10 hover:text-white'
+                            )}
+                          >
+                            {l.label}
+                            <ChevronDown
+                              className={cn(
+                                'h-4 w-4 transition-transform duration-200 text-white/60',
+                                mobileHappeningsOpen && 'rotate-180'
+                              )}
+                            />
+                          </button>
+
+                          <AnimatePresence>
+                            {mobileHappeningsOpen && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: 'auto', opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{ duration: 0.22, ease: 'easeOut' }}
+                                className="overflow-hidden"
+                              >
+                                <div className="flex flex-col gap-0.5 pl-3 pt-1 pb-1">
+                                  {HAPPENINGS_DROPDOWN.map((item) => (
+                                    <Link
+                                      key={item.href}
+                                      to={item.href}
+                                      onClick={closeMenu}
+                                      className={cn(
+                                        "block rounded-xl px-3 py-2 text-[14px] font-medium transition-colors hover:bg-white/10",
+                                        pathname.startsWith(item.href)
+                                          ? "text-[#FFAB91] font-semibold"
+                                          : "text-white/80 hover:text-white"
+                                      )}
+                                    >
+                                      {item.label}
+                                    </Link>
+                                  ))}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+                      )
+                    }
+
+                    // Page-based links
+                    const href = l.href as string
+                    const pageActive = isActivePage(href)
                     return (
                       <Link
                         key={l.id}
-                        to="/"
+                        to={href}
                         onClick={closeMenu}
                         className={cn(
                           'rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
-                          pathname === '/'
-                            ? 'bg-plum/[0.06] text-plum'
-                            : 'text-plum/70 hover:bg-plum/[0.04] hover:text-plum'
+                          pageActive
+                            ? 'bg-white/15 text-white'
+                            : 'text-white/80 hover:bg-white/10 hover:text-white'
                         )}
                       >
                         {l.label}
                       </Link>
                     )
-                  }
+                  })}
+                </div>
 
-                  // Programs → accordion in mobile
-                  if (l.id === 'programs') {
-                    const isProgramsActive =
-                      pathname.startsWith('/incubation') ||
-                      pathname.startsWith('/micro-entrepreneurship')
-                    return (
-                      <div key="programs-mobile">
-                        <button
-                          type="button"
-                          onClick={() => setMobileProgramsOpen((o) => !o)}
-                          className={cn(
-                            'w-full flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
-                            isProgramsActive || mobileProgramsOpen
-                              ? 'bg-plum/[0.06] text-plum'
-                              : 'text-plum/70 hover:bg-plum/[0.04] hover:text-plum'
-                          )}
-                        >
-                          {l.label}
-                          <ChevronDown
-                            className={cn(
-                              'h-4 w-4 transition-transform duration-200 text-plum/40',
-                              mobileProgramsOpen && 'rotate-180'
-                            )}
-                          />
-                        </button>
-
-                        <AnimatePresence>
-                          {mobileProgramsOpen && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.22, ease: 'easeOut' }}
-                              className="overflow-hidden"
-                            >
-                              <div className="flex flex-col gap-0.5 pl-3 pt-1 pb-1">
-                                {PROGRAMS_DROPDOWN.map((item) => (
-                                  <Link
-                                    key={item.href}
-                                    to={item.href}
-                                    onClick={closeMenu}
-                                    className={cn(
-                                      "block rounded-xl px-3 py-2 text-[14px] font-medium transition-colors hover:bg-plum/[0.04]",
-                                      pathname.startsWith(item.href)
-                                        ? "text-[#FF8A65] font-semibold"
-                                        : "text-plum/80 hover:text-plum"
-                                    )}
-                                  >
-                                    {item.label}
-                                  </Link>
-                                ))}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    )
-                  }
-
-                  // About Us → accordion in mobile
-                  if (l.id === 'about-us') {
-                    const isAboutUsActive =
-                      pathname.startsWith('/behind-the-wings') ||
-                      pathname.startsWith('/become-a-mentor') ||
-                      pathname.startsWith('/connect')
-                    return (
-                      <div key="about-us-mobile">
-                        <button
-                          type="button"
-                          onClick={() => setMobileAboutUsOpen((o) => !o)}
-                          className={cn(
-                            'w-full flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
-                            isAboutUsActive || mobileAboutUsOpen
-                              ? 'bg-plum/[0.06] text-plum'
-                              : 'text-plum/70 hover:bg-plum/[0.04] hover:text-plum'
-                          )}
-                        >
-                          {l.label}
-                          <ChevronDown
-                            className={cn(
-                              'h-4 w-4 transition-transform duration-200 text-plum/40',
-                              mobileAboutUsOpen && 'rotate-180'
-                            )}
-                          />
-                        </button>
-
-                        <AnimatePresence>
-                          {mobileAboutUsOpen && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.22, ease: 'easeOut' }}
-                              className="overflow-hidden"
-                            >
-                              <div className="flex flex-col gap-0.5 pl-3 pt-1 pb-1">
-                                {ABOUT_US_DROPDOWN.map((item) => (
-                                  <Link
-                                    key={item.href}
-                                    to={item.href}
-                                    onClick={closeMenu}
-                                    className={cn(
-                                      "block rounded-xl px-3 py-2 text-[14px] font-medium transition-colors hover:bg-plum/[0.04]",
-                                      pathname.startsWith(item.href)
-                                        ? "text-[#FF8A65] font-semibold"
-                                        : "text-plum/80 hover:text-plum"
-                                    )}
-                                  >
-                                    {item.label}
-                                  </Link>
-                                ))}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    )
-                  }
-
-                  // Happenings → accordion in mobile
-                  if (l.id === 'happenings') {
-                    const isHappeningsActive =
-                      pathname.startsWith('/events') ||
-                      pathname.startsWith('/blog') ||
-                      pathname.startsWith('/happenings')
-                    return (
-                      <div key="happenings-mobile">
-                        <button
-                          type="button"
-                          onClick={() => setMobileHappeningsOpen((o) => !o)}
-                          className={cn(
-                            'w-full flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
-                            isHappeningsActive || mobileHappeningsOpen
-                              ? 'bg-plum/[0.06] text-plum'
-                              : 'text-plum/70 hover:bg-plum/[0.04] hover:text-plum'
-                          )}
-                        >
-                          {l.label}
-                          <ChevronDown
-                            className={cn(
-                              'h-4 w-4 transition-transform duration-200 text-plum/40',
-                              mobileHappeningsOpen && 'rotate-180'
-                            )}
-                          />
-                        </button>
-
-                        <AnimatePresence>
-                          {mobileHappeningsOpen && (
-                            <motion.div
-                              initial={{ height: 0, opacity: 0 }}
-                              animate={{ height: 'auto', opacity: 1 }}
-                              exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.22, ease: 'easeOut' }}
-                              className="overflow-hidden"
-                            >
-                              <div className="flex flex-col gap-0.5 pl-3 pt-1 pb-1">
-                                {HAPPENINGS_DROPDOWN.map((item) => (
-                                  <Link
-                                    key={item.href}
-                                    to={item.href}
-                                    onClick={closeMenu}
-                                    className={cn(
-                                      "block rounded-xl px-3 py-2 text-[14px] font-medium transition-colors hover:bg-plum/[0.04]",
-                                      pathname.startsWith(item.href)
-                                        ? "text-[#FF8A65] font-semibold"
-                                        : "text-plum/80 hover:text-plum"
-                                    )}
-                                  >
-                                    {item.label}
-                                  </Link>
-                                ))}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    )
-                  }
-
-                  // Page-based links
-                  const href = l.href as string
-                  const pageActive = isActivePage(href)
-                  return (
-                    <Link
-                      key={l.id}
-                      to={href}
-                      onClick={closeMenu}
-                      className={cn(
-                        'rounded-xl px-3 py-3 text-[15px] font-medium transition-colors',
-                        pageActive
-                          ? 'bg-plum/[0.06] text-plum'
-                          : 'text-plum/70 hover:bg-plum/[0.04] hover:text-plum'
-                      )}
-                    >
-                      {l.label}
-                    </Link>
-                  )
-                })}
-              </div>
-
-            </motion.div>
+              </motion.div>
             </div>
           )}
         </AnimatePresence>,
         document.body
       )}
-    </motion.header>
+      {createPortal(
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          style={{ transform: 'scaleX(0)' }}
+          className="pointer-events-none fixed top-0 left-0 right-0 z-[100] h-[4px] origin-left will-change-transform bg-gradient-to-r from-[#5EEAD4] via-[#38BDF8] to-[#FFAB91]"
+        />,
+        document.body
+      )}
+    </header>
   )
 }

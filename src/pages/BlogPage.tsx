@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react'
-import { Nav } from '@/components/Nav'
 import { Footer } from '@/sections/Footer'
 import { Reveal } from '@/components/Reveal'
 import { listPublishedPosts } from '@/lib/happenings/api'
@@ -44,11 +43,7 @@ export function BlogPage() {
 
   return (
     <>
-      <div className="sticky top-0 z-50">
-        <Nav />
-      </div>
-
-      <main className="relative min-h-screen w-full overflow-hidden bg-white pt-4 pb-20 md:pt-6 md:pb-28">
+      <main className="relative min-h-screen w-full overflow-hidden bg-white pt-4 pb-14 md:pt-6 md:pb-20">
         <div className="container-wise relative mx-auto max-w-6xl">
           <Reveal>
             {/* Back link */}

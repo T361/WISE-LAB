@@ -110,14 +110,14 @@ function PartnerCard({ partner, variant }: PartnerCardProps) {
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-      className="group flex h-full flex-col rounded-3xl border border-plum/[0.08] bg-[#FAF9F7] p-5 shadow-card transition-all duration-300 hover:border-plum/20 hover:bg-white hover:shadow-card-hover md:p-7"
+      className="group flex h-full flex-col rounded-3xl border border-white/25 bg-white/[0.09] p-5 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-300 hover:border-white/40 hover:bg-white/[0.13] md:p-7"
     >
       <a
         href={partner.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Visit ${partner.name} website`}
-        className="flex h-40 w-full items-center justify-center rounded-2xl border border-black/[0.05] bg-white p-5 transition-colors duration-300 group-hover:border-plum/10 md:h-44"
+        className="wise-crystal-plate flex h-40 w-full items-center justify-center rounded-2xl border border-white/80 bg-white/90 p-5 shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,1)] backdrop-blur-md transition-colors duration-300 group-hover:bg-white md:h-44"
       >
         <img
           src={partner.logo}
@@ -189,9 +189,9 @@ function SectionHeading({ title, subtitle }: SectionHeadingProps) {
 
 export function PowerCircle() {
   return (
-    <section id="our-partners" className="relative overflow-hidden bg-white pb-24 md:pb-32">
+    <section id="our-partners" className="relative overflow-hidden bg-white pb-14 md:pb-20">
       {/* Warm editorial header band */}
-      <div className="relative bg-gradient-to-b from-[#FAF6F2] via-[#FDFBF9] to-white pt-6 pb-12 md:pt-10 md:pb-16">
+      <div className="relative bg-gradient-to-b from-[#FAF6F2] via-[#FDFBF9] to-white pt-6 pb-8 md:pt-8 md:pb-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-0 h-72 w-72 rounded-full bg-coral/10 blur-3xl"
@@ -226,7 +226,7 @@ export function PowerCircle() {
           >
             {ALLIANCE_PILLARS.map(({ title, subtitle, Icon, iconWrap }) => (
               <RevealItem key={title}>
-                <div className="flex items-center gap-3.5 rounded-2xl border border-plum/[0.08] bg-white/85 px-5 py-4 shadow-sm backdrop-blur-sm">
+                <div className="flex items-center gap-3.5 rounded-2xl border border-white/25 bg-white/[0.09] px-5 py-4 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_12px_32px_-10px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.3)]">
                   <span
                     className={cn(
                       'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
@@ -270,7 +270,7 @@ export function PowerCircle() {
 
         {/* Consortium Partners */}
         <Reveal delay={0.1}>
-          <div className="mt-16 md:mt-20">
+          <div className="mt-10 md:mt-12">
             <SectionHeading
               title="Consortium Partners"
               subtitle="Industry and ecosystem leaders delivering connectivity, digital finance, and programme execution."
@@ -291,7 +291,7 @@ export function PowerCircle() {
 
         {/* Closing quote */}
         <Reveal delay={0.1}>
-          <div className="relative mt-16 overflow-hidden rounded-3xl bg-plum px-8 py-10 text-center text-white shadow-card md:mt-20 md:px-12 md:py-12">
+          <div className="relative mt-10 overflow-hidden rounded-3xl border border-white/25 bg-white/[0.09] px-8 py-10 text-center text-white backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.3)] md:mt-14 md:px-12 md:py-12">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-coral/20 blur-3xl"

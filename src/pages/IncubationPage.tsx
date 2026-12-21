@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Lightbulb, Users, TrendingUp, Globe, Rocket, Award, Building2, Handshake } from 'lucide-react'
-import { Nav } from '@/components/Nav'
 import { Footer } from '@/sections/Footer'
 import { Reveal } from '@/components/Reveal'
 import { CountUp } from '@/components/CountUp'
@@ -145,23 +144,14 @@ export function IncubationPage() {
 
   return (
     <>
-      <div className="sticky top-0 z-50">
-        <Nav />
-      </div>
-      <main className="relative min-h-screen overflow-hidden bg-white">
-        <div className="grain" />
-
+      <main className="relative min-h-screen overflow-hidden text-white">
         {/* ── HERO ─────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-[#86D2D5] pb-0 pt-4 md:pt-6">
-          {/* decorative circles */}
-          <div className="pointer-events-none absolute -right-32 -top-32 h-[500px] w-[500px] rounded-full bg-[#2E7D7B]/20 blur-3xl" />
-          <div className="pointer-events-none absolute -left-24 bottom-0 h-[400px] w-[400px] rounded-full bg-[#2E7D7B]/15 blur-3xl" />
-
-          <div className="container-wise relative max-w-5xl pb-16 md:pb-24">
+        <section className="relative overflow-hidden pb-8 pt-6 md:pb-10 md:pt-8">
+          <div className="container-wise relative max-w-5xl">
             <Reveal>
               <Link
                 to="/"
-                className="group mb-8 inline-flex items-center gap-2 text-sm font-semibold text-black/60 transition-colors hover:text-black"
+                className="group mb-8 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white/85 backdrop-blur-md transition-all hover:border-white/35 hover:bg-white/15 hover:text-white"
               >
                 <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
                 Back to WISE Lab
@@ -169,22 +159,22 @@ export function IncubationPage() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <span className="inline-block rounded-full border border-black/20 bg-black/8 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-black">
+              <span className="inline-block rounded-full border border-[#5EEAD4]/35 bg-[#2C7A70]/30 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-[#99F6E4] backdrop-blur-md">
                 Track One · Women-Led Startup Incubation
               </span>
             </Reveal>
 
             <Reveal delay={0.14}>
-              <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,4.5rem)] font-bold leading-[1.03] text-black">
+              <h1 className="mt-5 font-display text-[clamp(2.6rem,6vw,4.5rem)] font-bold leading-[1.03] text-white">
                 Incubation
               </h1>
-              <p className="mt-4 max-w-xl font-display text-lg italic text-black md:text-xl">
+              <p className="mt-4 max-w-xl font-display text-lg italic text-[#CCFBF1] md:text-xl">
                 From an Early Idea to an Investment-Ready Enterprise
               </p>
             </Reveal>
 
             <Reveal delay={0.2}>
-              <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-black">
+              <p className="mt-6 max-w-2xl text-[16px] leading-relaxed text-white/85">
                 The WISE Lab Incubation Track is a structured six-month programme for women-led,
                 technology-enabled startups seeking to validate, strengthen, launch, or scale their
                 ventures.
@@ -196,51 +186,39 @@ export function IncubationPage() {
                 <button
                   type="button"
                   onClick={() => setIsApplyModalOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#2E7D7B] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2E7D7B]/30 transition-all hover:bg-[#245f5d] hover:shadow-[#2E7D7B]/50 cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/40 bg-[#2E7D7B] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2E7D7B]/30 backdrop-blur-md transition-all hover:bg-[#245f5d] hover:shadow-[#2E7D7B]/50 cursor-pointer"
                 >
                   Apply Now
                   <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
                   href="#journey"
-                  className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/30 px-7 py-3 text-sm font-semibold text-black transition-all hover:bg-white/50"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/20"
                 >
                   See the Journey
                 </a>
               </div>
             </Reveal>
           </div>
-
-          {/* wave divider */}
-          <div className="relative h-16 w-full overflow-hidden">
-            <svg
-              viewBox="0 0 1440 64"
-              preserveAspectRatio="none"
-              className="absolute bottom-0 left-0 h-full w-full"
-              fill="white"
-            >
-              <path d="M0,32 C360,64 1080,0 1440,32 L1440,64 L0,64 Z" />
-            </svg>
-          </div>
         </section>
 
         {/* ── STATS STRIP ──────────────────────────────────────────────── */}
-        <section className="border-b border-plum/8 bg-white py-12">
+        <section className="py-6 md:py-8">
           <div className="container-wise max-w-5xl">
             <Reveal>
               <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
                 {STATS.map((s) => (
                   <div
                     key={s.label}
-                    className="group flex flex-col items-center gap-1 rounded-2xl border border-plum/8 bg-[#f8f4f1] px-4 py-6 text-center transition-shadow hover:shadow-card"
+                    className="group flex flex-col items-center gap-1 rounded-2xl border border-white/25 bg-white/[0.09] px-4 py-6 text-center backdrop-blur-2xl backdrop-saturate-150 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:border-white/40 hover:bg-white/[0.13]"
                   >
-                    <span className="font-display text-[2rem] font-bold leading-none tabular-nums text-[#2E7D7B]">
+                    <span className="font-display text-[2rem] font-bold leading-none tabular-nums text-[#5EEAD4]">
                       <CountUp value={s.value} />
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-plum/50">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-white/70">
                       {s.unit}
                     </span>
-                    <span className="mt-1 text-[13px] text-plum/70">{s.label}</span>
+                    <span className="mt-1 text-[13px] text-white/80">{s.label}</span>
                   </div>
                 ))}
               </div>
@@ -249,21 +227,21 @@ export function IncubationPage() {
         </section>
 
         {/* ── ABOUT ────────────────────────────────────────────────────── */}
-        <section className="py-16 md:py-24">
+        <section className="py-8 md:py-12">
           <div className="container-wise max-w-5xl">
             <div className="grid gap-10 md:grid-cols-2 md:gap-16">
               <Reveal>
                 <div>
-                  <p className="eyebrow" style={{ color: '#2E7D7B' }}>
+                  <p className="eyebrow text-[#5EEAD4]">
                     About the Programme
                   </p>
-                  <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-plum md:text-4xl">
+                  <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white md:text-4xl">
                     Built for Women Who Build the Future
                   </h2>
                 </div>
               </Reveal>
               <Reveal delay={0.1}>
-                <div className="space-y-4 text-[16px] leading-relaxed text-plum/75">
+                <div className="space-y-4 text-[16px] leading-relaxed text-white/80">
                   <p>
                     The programme is designed for founders with an innovative idea, minimum viable
                     product, early-stage startup, or an existing venture ready for accelerated growth.
@@ -271,7 +249,7 @@ export function IncubationPage() {
                   <p>
                     Over the five-year project period, WISE Lab will operate recurring incubation
                     cohorts supporting{' '}
-                    <strong className="text-plum">20 successful startup graduates annually</strong> (approximately
+                    <strong className="text-white">20 successful startup graduates annually</strong> (approximately
                     100 women-led startup graduates over five years) operating in
                     technology and technology-enabled sectors across Pakistan.
                   </p>
@@ -282,14 +260,14 @@ export function IncubationPage() {
         </section>
 
         {/* ── JOURNEY STEPS ───────────────────────────────────────────── */}
-        <section id="journey" className="bg-[#f8f4f1] py-16 md:py-24">
+        <section id="journey" className="py-8 md:py-12">
           <div className="container-wise max-w-5xl">
             <Reveal>
               <div className="mb-12 text-center">
-                <p className="eyebrow" style={{ color: '#2E7D7B' }}>
+                <p className="eyebrow text-[#5EEAD4]">
                   Your Path to Investment-Ready
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-bold text-plum md:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-bold text-white md:text-4xl">
                   The Startup Journey
                 </h2>
               </div>
@@ -298,7 +276,7 @@ export function IncubationPage() {
             {/* steps — alternating layout on desktop */}
             <div className="relative">
               {/* vertical connector line */}
-              <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-[#2E7D7B]/30 via-[#2E7D7B]/60 to-[#2E7D7B]/10 md:block" />
+              <div className="absolute left-1/2 top-0 hidden h-full w-px -translate-x-1/2 bg-gradient-to-b from-[#5EEAD4]/40 via-[#5EEAD4]/60 to-[#5EEAD4]/10 md:block" />
 
               <div className="flex flex-col gap-10 md:gap-0">
                 {JOURNEY_STEPS.map((step, i) => {
@@ -311,14 +289,14 @@ export function IncubationPage() {
                       >
                         {/* card */}
                         <div className={`w-full md:w-[calc(50%-40px)] ${isEven ? 'md:pr-10' : 'md:pl-10'}`}>
-                          <div className="rounded-2xl border border-plum/8 bg-white p-7 shadow-card transition-shadow hover:shadow-card-hover">
-                            <span className="font-display text-5xl font-bold leading-none text-[#2E7D7B]/20">
+                          <div className="rounded-2xl border border-white/25 bg-white/[0.09] p-7 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all hover:border-white/40 hover:bg-white/[0.13]">
+                            <span className="font-display text-5xl font-bold leading-none text-[#5EEAD4]/35">
                               {step.num}
                             </span>
-                            <h3 className="mt-3 font-display text-xl font-bold text-plum">
+                            <h3 className="mt-3 font-display text-xl font-bold text-white">
                               {step.title}
                             </h3>
-                            <p className="mt-2 text-[15px] leading-relaxed text-plum/65">
+                            <p className="mt-2 text-[15px] leading-relaxed text-white/80">
                               {step.description}
                             </p>
                           </div>
@@ -326,7 +304,7 @@ export function IncubationPage() {
 
                         {/* centre dot */}
                         <div className="hidden md:flex md:w-20 md:shrink-0 md:items-center md:justify-center">
-                          <div className="flex h-10 w-10 items-center justify-center rounded-full border-4 border-white bg-[#2E7D7B] shadow-lg">
+                          <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#5EEAD4]/60 bg-[#2E7D7B] shadow-lg shadow-[#2E7D7B]/40">
                             <span className="text-xs font-bold text-white">{step.num}</span>
                           </div>
                         </div>
@@ -343,17 +321,17 @@ export function IncubationPage() {
         </section>
 
         {/* ── WHAT YOU RECEIVE (BENEFIT CARDS) ─────────────────────────── */}
-        <section className="py-16 md:py-24">
+        <section className="py-8 md:py-12">
           <div className="container-wise max-w-5xl">
             <Reveal>
               <div className="mb-12 text-center">
-                <p className="eyebrow" style={{ color: '#2E7D7B' }}>
+                <p className="eyebrow text-[#5EEAD4]">
                   What Selected Startups Will Receive
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-bold text-plum md:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-bold text-white md:text-4xl">
                   Full-Spectrum Support
                 </h2>
-                <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-plum/60">
+                <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-white/75">
                   Every element is designed to take you from early idea to market-ready, funded, and
                   connected startup.
                 </p>
@@ -365,15 +343,14 @@ export function IncubationPage() {
                 const Icon = b.icon
                 return (
                   <Reveal key={b.title} delay={i * 0.06}>
-                    <div className="group flex h-full flex-col rounded-2xl border border-plum/8 bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover">
+                    <div className="group flex h-full flex-col rounded-2xl border border-white/25 bg-white/[0.09] p-6 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_16px_48px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all duration-300 hover:-translate-y-1 hover:border-white/40 hover:bg-white/[0.13]">
                       <div
-                        className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl"
-                        style={{ background: b.bg }}
+                        className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-white/15 backdrop-blur-md"
                       >
-                        <Icon className="h-5 w-5" style={{ color: b.color }} />
+                        <Icon className="h-5 w-5 text-[#5EEAD4]" />
                       </div>
-                      <h3 className="font-display text-[15px] font-bold text-plum">{b.title}</h3>
-                      <p className="mt-2 flex-1 text-[13px] leading-relaxed text-plum/60">
+                      <h3 className="font-display text-[15px] font-bold text-white">{b.title}</h3>
+                      <p className="mt-2 flex-1 text-[13px] leading-relaxed text-white/75">
                         {b.description}
                       </p>
                     </div>
@@ -385,18 +362,18 @@ export function IncubationPage() {
         </section>
 
         {/* ── WHO SHOULD APPLY ─────────────────────────────────────────── */}
-        <section className="bg-[#86D2D5] py-16 md:py-24">
+        <section className="py-8 md:py-12">
           <div className="container-wise max-w-5xl">
             <div className="grid gap-12 md:grid-cols-2 md:items-center">
               <Reveal>
-                <p className="eyebrow text-[#2E7D7B]">Who Should Apply?</p>
-                <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-black md:text-4xl">
+                <p className="eyebrow text-[#5EEAD4]">Who Should Apply?</p>
+                <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white md:text-4xl">
                   The Incubation Track is suited to women who…
                 </h2>
                 <button
                   type="button"
                   onClick={() => setIsApplyModalOpen(true)}
-                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#2E7D7B] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2E7D7B]/30 transition-all hover:bg-[#245f5d] cursor-pointer"
+                  className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/40 bg-[#2E7D7B] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2E7D7B]/30 transition-all hover:bg-[#245f5d] cursor-pointer"
                 >
                   Apply Now
                   <ArrowRight className="h-4 w-4" />
@@ -404,13 +381,13 @@ export function IncubationPage() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <ul className="space-y-3">
+                <ul className="space-y-3 rounded-3xl border border-white/25 bg-white/[0.08] p-6 backdrop-blur-2xl shadow-[0_16px_48px_-12px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.28)]">
                   {WHO_FOR.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#2E7D7B]/30">
-                        <span className="h-2 w-2 rounded-full bg-[#2E7D7B]" />
+                      <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#5EEAD4]/25">
+                        <span className="h-2 w-2 rounded-full bg-[#5EEAD4]" />
                       </span>
-                      <span className="text-[15px] leading-snug text-black">{item}</span>
+                      <span className="text-[15px] leading-snug text-white/90">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -420,17 +397,17 @@ export function IncubationPage() {
         </section>
 
         {/* ── OUTCOME / QUOTE ──────────────────────────────────────────── */}
-        <section className="border-t border-plum/8 py-16 md:py-24">
+        <section className="py-8 md:py-12">
           <div className="container-wise max-w-5xl">
             <div className="grid gap-10 md:grid-cols-2 md:gap-16 md:items-center">
               <Reveal>
-                <p className="eyebrow" style={{ color: '#2E7D7B' }}>
+                <p className="eyebrow text-[#5EEAD4]">
                   The Outcome
                 </p>
-                <h2 className="mt-3 font-display text-3xl font-bold text-plum md:text-4xl">
+                <h2 className="mt-3 font-display text-3xl font-bold text-white md:text-4xl">
                   What Graduation Looks Like
                 </h2>
-                <p className="mt-5 text-[16px] leading-relaxed text-plum/70">
+                <p className="mt-5 text-[16px] leading-relaxed text-white/80">
                   By graduation, participating startups will have a clearer business model, stronger
                   market validation, improved financial and operational systems, greater investment
                   readiness, and a practical pathway towards revenue growth and scale.
@@ -438,15 +415,14 @@ export function IncubationPage() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <div className="relative rounded-3xl bg-gradient-to-br from-[#0b2320] to-[#154a47] p-10">
-                  <div className="pointer-events-none absolute inset-0 rounded-3xl bg-[url('/grain.png')] opacity-10" />
-                  <span className="font-display text-6xl font-bold leading-none text-[#2E7D7B]/40">
+                <div className="relative rounded-3xl border border-white/25 bg-white/[0.09] p-10 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                  <span className="font-display text-6xl font-bold leading-none text-[#5EEAD4]/40">
                     "
                   </span>
                   <blockquote className="relative mt-2 font-display text-xl font-medium italic leading-snug text-white md:text-2xl">
                     Pakistan's next big founder may not look like a founder yet.
                   </blockquote>
-                  <p className="mt-6 text-sm font-semibold text-[#7fc2bd]">WISE Lab · Incubation Track</p>
+                  <p className="mt-6 text-sm font-semibold text-[#5EEAD4]">WISE Lab · Incubation Track</p>
                 </div>
               </Reveal>
             </div>
@@ -454,31 +430,33 @@ export function IncubationPage() {
         </section>
 
         {/* ── BOTTOM CTA ───────────────────────────────────────────────── */}
-        <section className="bg-[#86D2D5] py-14 md:py-20">
+        <section className="py-8 md:py-12">
           <div className="container-wise max-w-5xl text-center">
             <Reveal>
-              <h2 className="font-display text-3xl font-bold text-black md:text-4xl">
-                Ready to Build Your Startup?
-              </h2>
-              <p className="mx-auto mt-4 max-w-lg text-[16px] text-black/75">
-                Applications open to women-led, technology-enabled startups from across Pakistan.
-                Join the next WISE Lab cohort.
-              </p>
-              <div className="mt-8 flex flex-wrap justify-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => setIsApplyModalOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#2E7D7B] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#2E7D7B]/30 transition-all hover:bg-[#245f5d] cursor-pointer"
-                >
-                  Apply Now
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <Link
-                  to="/micro-entrepreneurship"
-                  className="inline-flex items-center gap-2 rounded-full border border-black/20 bg-white/40 px-8 py-3.5 text-sm font-semibold text-black transition-all hover:bg-white/60"
-                >
-                  Explore Micro-Entrepreneurship
-                </Link>
+              <div className="rounded-3xl border border-white/25 bg-white/[0.09] px-6 py-12 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_20px_50px_-14px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.3)]">
+                <h2 className="font-display text-3xl font-bold text-white md:text-4xl">
+                  Ready to Build Your Startup?
+                </h2>
+                <p className="mx-auto mt-4 max-w-lg text-[16px] text-white/80">
+                  Applications open to women-led, technology-enabled startups from across Pakistan.
+                  Join the next WISE Lab cohort.
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setIsApplyModalOpen(true)}
+                    className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/40 bg-[#2E7D7B] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#2E7D7B]/30 transition-all hover:bg-[#245f5d] cursor-pointer"
+                  >
+                    Apply Now
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <Link
+                    to="/micro-entrepreneurship"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/20"
+                  >
+                    Explore Micro-Entrepreneurship
+                  </Link>
+                </div>
               </div>
             </Reveal>
           </div>

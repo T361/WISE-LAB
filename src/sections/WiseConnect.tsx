@@ -70,7 +70,7 @@ export function WiseConnect() {
   }
 
   return (
-    <section id="wise-connect" className="relative bg-white overflow-hidden pt-6 pb-24 md:pt-8 md:pb-32">
+    <section id="wise-connect" className="relative bg-white overflow-hidden pt-6 pb-14 md:pt-8 md:pb-20">
       {/* removed grain for pure white bg */}
       <div className="container-wise relative grid gap-14 lg:grid-cols-2 lg:gap-20">
         {/* Left: heading + contact info */}

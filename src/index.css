@@ -84,7 +84,7 @@
   body {
     @apply bg-background text-foreground font-sans;
     font-feature-settings: 'cv11', 'ss01';
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Urdu / Pashto / Punjabi (Shahmukhi) — Noto Nastaliq Urdu covers all three
@@ -201,6 +201,116 @@
   .track-accent-text {
     color: var(--track-accent);
   }
+}
+
+/* Global glassmorphism theme for all public pages (excludes /admin) */
+.wise-glass-shell main,
+.wise-glass-shell main > div.bg-white,
+.wise-glass-shell section.bg-white,
+.wise-glass-shell section[class*='bg-[#FAF'],
+.wise-glass-shell section[class*='bg-[#f8f4f1]'],
+.wise-glass-shell div.bg-\[\#FAF6F2\],
+.wise-glass-shell div[class*='from-[#FAF6F2]'],
+.wise-glass-shell section[class*='from-[#EAF5F3]'],
+.wise-glass-shell section[class*='from-[#FDF2EE]'],
+.wise-glass-shell div[class*='from-[#faf7f4]'] {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Convert all light cards, panels, pills, and form controls into frosted glass */
+.wise-glass-shell .bg-\[\#FAFAFA\],
+.wise-glass-shell .bg-\[\#FAF9F7\],
+.wise-glass-shell .bg-\[\#FAF6F2\],
+.wise-glass-shell .bg-\[\#f8f4f1\],
+.wise-glass-shell .bg-\[\#F8F7F4\],
+.wise-glass-shell .bg-\[\#F4F9F9\],
+.wise-glass-shell div.bg-white:not(.wise-crystal-plate),
+.wise-glass-shell article.bg-white:not(.wise-crystal-plate),
+.wise-glass-shell input.bg-white,
+.wise-glass-shell textarea.bg-white,
+.wise-glass-shell button.bg-white,
+.wise-glass-shell div[class*='from-[#FFF9F4]'],
+.wise-glass-shell div[class*='from-[#F4FAF9]'],
+.wise-glass-shell div[class*='from-[#FFF4EB]'],
+.wise-glass-shell div[class*='from-[#faf7f4]'],
+.wise-glass-shell a[class*='bg-[#F8F7F4]'] {
+  background: rgba(255, 255, 255, 0.09) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 16px 48px -12px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3) !important;
+}
+
+.wise-glass-shell .wise-crystal-plate,
+.wise-glass-shell .wise-crystal-plate * {
+  color: inherit;
+}
+
+.wise-glass-shell [role='dialog'].bg-white {
+  background: rgba(27, 19, 32, 0.86) !important;
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.wise-glass-shell .text-black,
+.wise-glass-shell .text-plum,
+.wise-glass-shell .text-gray-950,
+.wise-glass-shell .text-gray-900,
+.wise-glass-shell .text-\[\#1A1A1A\] {
+  color: #ffffff !important;
+}
+
+.wise-glass-shell .text-gray-700,
+.wise-glass-shell .text-gray-600,
+.wise-glass-shell .text-gray-500,
+.wise-glass-shell .text-\[\#134443\] {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.wise-glass-shell a.bg-white,
+.wise-glass-shell button.bg-white.text-\[\#2B1722\],
+.wise-glass-shell button.bg-white.text-\[\#0b2320\] {
+  color: #1f1622 !important;
+}
+
+.wise-glass-shell [class*='text-plum/'] {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.wise-glass-shell [class*='text-black/'] {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.wise-glass-shell input::placeholder,
+.wise-glass-shell textarea::placeholder {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.wise-glass-shell [class*='border-plum/'],
+.wise-glass-shell [class*='border-black/'] {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.wise-glass-shell .text-teal,
+.wise-glass-shell .text-\[\#1F5E56\],
+.wise-glass-shell .text-\[\#2E7D7B\] {
+  color: #5eead4 !important;
+}
+
+.wise-glass-shell .text-\[\#B54B36\],
+.wise-glass-shell .text-\[\#C0523B\],
+.wise-glass-shell .text-\[\#B85C1A\] {
+  color: #ffab91 !important;
+}
+
+.wise-glass-shell span.bg-white {
+  background: rgba(26, 18, 30, 0.85) !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  border-radius: 9999px;
 }
 
 /* Reduced motion: strip the expensive stuff */
