@@ -35,11 +35,12 @@ export function ApplyNowButton() {
     return () => window.removeEventListener('open-apply-modal', handleOpenModal)
   }, [])
 
-  // Applications are currently closed — hide the launcher.
-  if (!a.visible) return null
+  // Applications are currently closed — hide the launcher (keep closed-notice dialog alive if open).
+  if (!a.visible && !isOpen) return null
   return (
     <>
-      {/* Wrapper to hold the button and the pulse effect */}
+      {a.visible && (
+      /* Wrapper to hold the button and the pulse effect */
       <motion.div
         initial={reduce ? false : { opacity: 0, scale: 0.8, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -61,6 +62,7 @@ export function ApplyNowButton() {
           <ArrowRight className="h-4 w-4" />
         </a>
       </motion.div>
+      )}
 
       <ApplicationsClosedModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </>

@@ -84,6 +84,11 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
 const KEY = 'main'
 
+/** True while SEO/generate-seo-pages.mjs is capturing static HTML snapshots. */
+function isPrerendering(): boolean {
+  return typeof window !== 'undefined' && Boolean((window as unknown as { __WISE_PRERENDER__?: boolean }).__WISE_PRERENDER__)
+}
+
 /** serverTime - deviceTime, in ms. 0 until measured (or if the call fails). */
 let clockOffset = 0
 async function syncClock() {
@@ -104,22 +109,30 @@ let inflight: Promise<SiteSettings> | null = null
 const listeners = new Set<(s: SiteSettings) => void>()
 
 export async function fetchSiteSettings(force = false): Promise<SiteSettings> {
+  if (isPrerendering()) return DEFAULT_SETTINGS
   if (cache && !force) return cache
   if (inflight && !force) return inflight
-  inflight = (async () => {
+  const run = (async () => {
     const supabase = getSupabase()
     let result = DEFAULT_SETTINGS
     if (supabase) {
-      const { data } = await supabase.from('site_settings').select('value').eq('key', KEY).maybeSingle()
-      if (data?.value) result = { ...DEFAULT_SETTINGS, ...(data.value as Partial<SiteSettings>) }
+      const [settingsRes] = await Promise.all([
+        supabase.from('site_settings').select('value').eq('key', KEY).maybeSingle(),
+        syncClock(),
+      ])
+      if (settingsRes.data?.value) {
+        result = { ...DEFAULT_SETTINGS, ...(settingsRes.data.value as Partial<SiteSettings>) }
+      }
     }
-    await syncClock()
     cache = result
-    inflight = null
     listeners.forEach((l) => l(result))
     return result
   })()
-  return inflight
+  inflight = run
+  run.finally(() => {
+    if (inflight === run) inflight = null
+  })
+  return run
 }
 
 export async function saveSiteSettings(next: SiteSettings): Promise<void> {
@@ -133,17 +146,21 @@ export async function saveSiteSettings(next: SiteSettings): Promise<void> {
   listeners.forEach((l) => l(next))
 }
 
-/** Settings with safe defaults (everything visible) until the fetch resolves. */
-export function useSiteSettings(): SiteSettings {
-  const [settings, setSettings] = useState<SiteSettings>(cache ?? DEFAULT_SETTINGS)
+/** Settings plus whether live values have loaded from the server yet. */
+export function useSiteState(): { settings: SiteSettings; ready: boolean } {
+  const [state, setState] = useState<SiteSettings | null>(cache)
   useEffect(() => {
-    listeners.add(setSettings)
-    fetchSiteSettings().then(setSettings)
+    listeners.add(setState)
+    fetchSiteSettings().then(setState)
     return () => {
-      listeners.delete(setSettings)
+      listeners.delete(setState)
     }
   }, [])
-  return settings
+  return { settings: state ?? DEFAULT_SETTINGS, ready: state !== null }
+}
+
+export function useSiteSettings(): SiteSettings {
+  return useSiteState().settings
 }
 
 /** href/target/rel for a configurable link: external URLs open in a new tab, internal paths in the same tab. */
@@ -158,10 +175,11 @@ const toMs = (s: string) => (s ? new Date(`${s}:00+05:00`).getTime() : NaN)
 
 /**
  * Effective state of one admin-controlled item, honouring its on/off toggle and
- * optional PKT schedule. `url` is '' when the "applications closed" popup should be used.
+ * optional PKT schedule. Stays hidden until live settings load so hidden buttons
+ * never flash. `url` is '' when the "applications closed" popup should be used.
  */
 export function useApplyItem(key: ApplyItemKey): { visible: boolean; url: string } {
-  const s = useSiteSettings()
+  const { settings: s, ready } = useSiteState()
   const [now, setNow] = useState(() => Date.now() + clockOffset)
   // Re-measure whenever settings (and the synced clock) arrive.
   useEffect(() => {
@@ -171,14 +189,13 @@ export function useApplyItem(key: ApplyItemKey): { visible: boolean; url: string
     const id = setInterval(() => setNow(Date.now() + clockOffset), 30_000)
     return () => clearInterval(id)
   }, [])
-  const cap = key[0].toUpperCase() + key.slice(1)
+  if (isPrerendering()) return { visible: false, url: '' }
   const all = s as unknown as Record<string, string | boolean>
   const enabled = all[`${key}${key === 'announcement' ? 'Visible' : 'ApplyVisible'}`] as boolean
   const url = (all[`${key}ApplyUrl`] as string) ?? ''
   const start = toMs(all[`${key}StartAt`] as string)
   const end = toMs(all[`${key}EndAt`] as string)
-  void cap
-  if (!enabled) return { visible: false, url }
+  if (!ready || !enabled) return { visible: false, url }
   if (!Number.isNaN(start) && now < start) return { visible: false, url }
   if (!Number.isNaN(end) && now >= end) {
     return all[`${key}AfterEnd`] === 'hide' ? { visible: false, url } : { visible: true, url: '' }

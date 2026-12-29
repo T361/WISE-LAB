@@ -153,6 +153,29 @@ async function main() {
   const browser = await chromium.launch()
   const page = await browser.newPage()
 
+  // Prevent dynamic admin-controlled Apply Now buttons & Announcement popups
+  // from being baked into static prerendered HTML (otherwise hidden buttons
+  // flash briefly before React boots and fetches live settings from Supabase).
+  await page.addInitScript(() => {
+    window.__WISE_PRERENDER__ = true
+  })
+
+  // Skip downloading external images/media/fonts and analytics during HTML
+  // snapshot capture — <img> tags stay in the HTML, while large external
+  // gallery photos (e.g. on blog posts) won't stall networkidle for 30s.
+  await page.route('**/*', (route) => {
+    const req = route.request()
+    const url = req.url()
+    if (url.includes('googletagmanager.com') || url.includes('google-analytics.com')) {
+      return route.abort()
+    }
+    const type = req.resourceType()
+    if (!url.startsWith(base) && (type === 'image' || type === 'media' || type === 'font')) {
+      return route.abort()
+    }
+    return route.continue()
+  })
+
   let ok = 0
   for (const route of routes) {
     try {

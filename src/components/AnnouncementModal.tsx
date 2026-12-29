@@ -24,11 +24,12 @@ export function AnnouncementModal() {
     }
   }, [a.visible])
 
-  // Applications are currently closed — hide the modal.
-  if (!a.visible) return null
+  // Applications are currently closed — hide the modal (keep closed-notice dialog alive if open).
+  if (!a.visible && !closedOpen) return null
 
   return (
     <>
+    {a.visible && (
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -112,6 +113,7 @@ export function AnnouncementModal() {
         </div>
       )}
     </AnimatePresence>
+    )}
     <ApplicationsClosedModal isOpen={closedOpen} onClose={() => setClosedOpen(false)} />
     </>
   )
