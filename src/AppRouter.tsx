@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import App from './App'
 import { ApplyNowButton } from '@/components/ApplyNowButton'
 import { Nav } from '@/components/Nav'
+import { NetworkBackground } from '@/components/NetworkBackground'
 
 /** Scrolls to top on route change, or to the hash target if one is present. */
 function ScrollToTop() {
@@ -94,6 +95,15 @@ function RouteFallback() {
 function PublicShell({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
   if (pathname.startsWith('/admin')) return <>{children}</>
+  // Home page gets the red/blue network (plexus) backdrop; other pages keep the orbs.
+  if (pathname === '/') {
+    return (
+      <div className="wise-glass-shell relative min-h-screen overflow-x-clip bg-[#05030f] text-white">
+        <NetworkBackground />
+        <div className="relative z-10">{children}</div>
+      </div>
+    )
+  }
   return (
     <div className="wise-glass-shell relative min-h-screen overflow-x-clip bg-gradient-to-br from-[#231224] via-[#13383A] to-[#2B1722] text-white">
       {/* Ambient orbs behind glass surfaces */}

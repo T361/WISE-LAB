@@ -1,9 +1,11 @@
 'use client'
 
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef, useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, ArrowDownRight } from 'lucide-react'
 import { CountUp } from '@/components/CountUp'
+import { ApplicationsClosedModal } from '@/components/ApplicationsClosedModal'
+import { useSiteSettings, linkProps } from '@/lib/siteSettings'
 
 // ─── Pre-baked SVG path data (generated with opentype.js from Caveat Bold) ───
 const WORD_PATHS: Record<string, { totalWidth: number; viewH: number; letters: { char: string; d: string }[] }> = {
@@ -250,7 +252,10 @@ const HERO_HIGHLIGHTS = [
 ]
 
 export function PMBanner() {
+  const settings = useSiteSettings()
+  const [closedOpen, setClosedOpen] = useState(false)
   return (
+    <>
     <section className="relative isolate overflow-hidden pt-8 pb-14 md:pt-12 md:pb-20 lg:py-16">
       {/* Subtle architectural dot-grid backdrop */}
       <div
@@ -329,15 +334,16 @@ export function PMBanner() {
               transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="mt-7 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
             >
-              <a
-                href="https://redmarker.io/apply"
-                target="_blank"
-                rel="noopener noreferrer"
+              {settings.homeApplyVisible && (
+<a
+                {...(settings.homeApplyUrl ? linkProps(settings.homeApplyUrl) : { href: '#' })}
+                onClick={settings.homeApplyUrl ? undefined : (e) => { e.preventDefault(); setClosedOpen(true) }}
                 className="group inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-[#FF8A65] hover:shadow-xl hover:shadow-[#FF8A65]/35"
               >
                 Apply Now
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </a>
+)}
               <a
                 href="#hero"
                 className="group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-all hover:-translate-y-0.5 hover:border-[#5EEAD4]/50 hover:bg-white/15"
@@ -418,5 +424,7 @@ export function PMBanner() {
         </div>
       </div>
     </section>
+    <ApplicationsClosedModal isOpen={closedOpen} onClose={() => setClosedOpen(false)} />
+    </>
   )
 }

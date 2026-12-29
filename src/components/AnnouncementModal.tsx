@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ArrowRight, Building2 } from 'lucide-react'
-
-// Set to false to hide the announcement modal when applications are closed.
-const SHOW_ANNOUNCEMENT_MODAL = true
+import { ApplicationsClosedModal } from '@/components/ApplicationsClosedModal'
+import { useSiteSettings, linkProps } from '@/lib/siteSettings'
 
 export function AnnouncementModal() {
+  const settings = useSiteSettings()
+  const [closedOpen, setClosedOpen] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
-    if (!SHOW_ANNOUNCEMENT_MODAL) return
     // Only show once per session so it doesn't annoy the user
     const hasSeenModal = sessionStorage.getItem('wise:seen-announcement')
     if (!hasSeenModal) {
@@ -23,9 +23,10 @@ export function AnnouncementModal() {
   }, [])
 
   // Applications are currently closed — hide the modal.
-  if (!SHOW_ANNOUNCEMENT_MODAL) return null
+  if (!settings.announcementVisible) return null
 
   return (
+    <>
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -35,7 +36,7 @@ export function AnnouncementModal() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsOpen(false)}
-            className="absolute inset-0 bg-plum/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
           />
 
           {/* Modal Content */}
@@ -46,7 +47,7 @@ export function AnnouncementModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl"
+            className="wise-announcement-modal relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl"
           >
             <button
               onClick={() => setIsOpen(false)}
@@ -58,23 +59,23 @@ export function AnnouncementModal() {
             {/* Decorative Header */}
             <div className="bg-gradient-to-br from-[#FF8A65]/20 to-[#FF8A65]/5 px-8 pb-6 pt-10 text-center">
               <h2 className="font-display text-2xl font-bold tracking-tight text-plum md:text-3xl">
-                Micro-Entrepreneurship Bootcamp
+                {settings.announcementTitle}
               </h2>
               <p className="mt-2 text-sm font-medium text-plum/70">
-                A free one-month training programe for women-led businesses.
+                {settings.announcementSubtitle}
               </p>
             </div>
 
             <div className="p-8 text-center">
               <p className="mb-5 text-base leading-relaxed text-plum/80" dir="rtl" lang="ur" style={{ fontFamily: "'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', sans-serif" }}>
-                خواتین کے زیرِ انتظام چھوٹے اور گھریلو کاروبار کے لیے وائز لیب کا ایک ماہ کا مفت تربیتی پروگرام۔ ابھی اپلائی کریں!
+                {settings.announcementUrdu}
               </p>
 
               {/* Mobilink Bank branch assistance note */}
               <div className="mb-6 rounded-2xl border border-plum/10 bg-plum/[0.03] p-4 text-center">
                 <div className="flex items-center justify-center gap-2 text-sm font-medium text-plum">
                   <Building2 className="h-4 w-4 shrink-0 text-[#FF8A65]" />
-                  <span>You can also visit any Mobilink Bank branch for help</span>
+                  <span>{settings.announcementNote}</span>
                 </div>
                 <p
                   className="mt-1.5 text-sm leading-relaxed text-plum/75"
@@ -82,18 +83,15 @@ export function AnnouncementModal() {
                   lang="ur"
                   style={{ fontFamily: "'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', sans-serif" }}
                 >
-                  آپ مدد کے لیے موبی لنک بینک کی کسی بھی برانچ میں بھی جا سکتی ہیں۔
+                  {settings.announcementNoteUrdu}
                 </p>
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
-                {/* Apply link (hidden when applications are closed) */}
-                {SHOW_ANNOUNCEMENT_MODAL && (
+                {(
                   <a
-                    href="https://redmarker.io/apply"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setIsOpen(false)}
+                    {...(settings.announcementApplyUrl ? linkProps(settings.announcementApplyUrl) : { href: '#' })}
+                    onClick={(e) => { if (!settings.announcementApplyUrl) { e.preventDefault(); setClosedOpen(true) } setIsOpen(false) }}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF8A65] px-8 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#FF8A65]/90 hover:shadow-lg hover:shadow-[#FF8A65]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8A65]"
                   >
                     Apply Now / ابھی اپلائی کریں
@@ -112,5 +110,7 @@ export function AnnouncementModal() {
         </div>
       )}
     </AnimatePresence>
+    <ApplicationsClosedModal isOpen={closedOpen} onClose={() => setClosedOpen(false)} />
+    </>
   )
 }

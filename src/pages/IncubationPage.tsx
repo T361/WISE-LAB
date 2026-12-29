@@ -1,3 +1,4 @@
+import { useSiteSettings } from '@/lib/siteSettings'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Lightbulb, Users, TrendingUp, Globe, Rocket, Award, Building2, Handshake } from 'lucide-react'
@@ -128,6 +129,7 @@ const WHO_FOR = [
 
 export function IncubationPage() {
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false)
+  const settings = useSiteSettings()
 
   useDocumentMeta({
     title: 'Incubation',
@@ -183,14 +185,16 @@ export function IncubationPage() {
 
             <Reveal delay={0.26}>
               <div className="mt-10 flex flex-wrap gap-4">
-                <button
+                {settings.incubationApplyVisible && (
+<button
                   type="button"
-                  onClick={() => setIsApplyModalOpen(true)}
+                  onClick={() => (settings.incubationApplyUrl ? window.open(settings.incubationApplyUrl, /^https?:\/\//i.test(settings.incubationApplyUrl) ? '_blank' : '_self', 'noopener') : setIsApplyModalOpen(true))}
                   className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/40 bg-[#2E7D7B] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2E7D7B]/30 backdrop-blur-md transition-all hover:bg-[#245f5d] hover:shadow-[#2E7D7B]/50 cursor-pointer"
                 >
                   Apply Now
                   <ArrowRight className="h-4 w-4" />
                 </button>
+)}
                 <a
                   href="#journey"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/20"
@@ -370,14 +374,16 @@ export function IncubationPage() {
                 <h2 className="mt-3 font-display text-3xl font-bold leading-tight text-white md:text-4xl">
                   The Incubation Track is suited to women who…
                 </h2>
-                <button
+                {settings.incubationApplyVisible && (
+<button
                   type="button"
-                  onClick={() => setIsApplyModalOpen(true)}
+                  onClick={() => (settings.incubationApplyUrl ? window.open(settings.incubationApplyUrl, /^https?:\/\//i.test(settings.incubationApplyUrl) ? '_blank' : '_self', 'noopener') : setIsApplyModalOpen(true))}
                   className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/40 bg-[#2E7D7B] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#2E7D7B]/30 transition-all hover:bg-[#245f5d] cursor-pointer"
                 >
                   Apply Now
                   <ArrowRight className="h-4 w-4" />
                 </button>
+)}
               </Reveal>
 
               <Reveal delay={0.1}>
@@ -442,14 +448,16 @@ export function IncubationPage() {
                   Join the next WISE Lab cohort.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-4">
-                  <button
+                  {settings.incubationApplyVisible && (
+<button
                     type="button"
-                    onClick={() => setIsApplyModalOpen(true)}
+                    onClick={() => (settings.incubationApplyUrl ? window.open(settings.incubationApplyUrl, /^https?:\/\//i.test(settings.incubationApplyUrl) ? '_blank' : '_self', 'noopener') : setIsApplyModalOpen(true))}
                     className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4]/40 bg-[#2E7D7B] px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#2E7D7B]/30 transition-all hover:bg-[#245f5d] cursor-pointer"
                   >
                     Apply Now
                     <ArrowRight className="h-4 w-4" />
                   </button>
+)}
                   <Link
                     to="/micro-entrepreneurship"
                     className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/20"

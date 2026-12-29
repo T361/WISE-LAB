@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Clock, BellRing, ArrowUpRight } from 'lucide-react'
 import { SOCIAL_LINKS } from '@/lib/social'
+import { useSiteSettings } from '@/lib/siteSettings'
 
 interface ApplicationsClosedModalProps {
   isOpen: boolean
@@ -14,6 +15,7 @@ export function ApplicationsClosedModal({
   onClose,
   programName,
 }: ApplicationsClosedModalProps) {
+  const settings = useSiteSettings()
   // Close on Escape key press
   useEffect(() => {
     if (!isOpen) return
@@ -95,7 +97,7 @@ export function ApplicationsClosedModal({
                     id="applications-closed-title"
                     className="mt-1 text-xl sm:text-2xl font-bold tracking-tight text-gray-950 font-display"
                   >
-                    Applications Are Currently Closed
+                    {settings.closedTitle}
                   </h3>
                   {programName && (
                     <p className="text-xs font-semibold uppercase tracking-wider text-plum/60 mt-0.5">
@@ -111,7 +113,7 @@ export function ApplicationsClosedModal({
                   id="applications-closed-desc"
                   className="text-[15px] leading-relaxed text-gray-600"
                 >
-                  Applications for this cycle are currently closed. Please keep visiting our website or follow our social platforms for updates on upcoming cohorts and announcements.
+                  {settings.closedMessage}
                 </p>
 
                 <p
@@ -119,7 +121,7 @@ export function ApplicationsClosedModal({
                   dir="rtl"
                   lang="ur"
                 >
-                  درخواستیں فی الحال بند ہیں۔ آنے والے بیجز اور نئی اپڈیٹس کے لیے ہماری ویب سائٹ یا سوشل میڈیا پلیٹ فارمز وزٹ کرتے رہیں۔
+                  {settings.closedMessageUrdu}
                 </p>
               </div>
 

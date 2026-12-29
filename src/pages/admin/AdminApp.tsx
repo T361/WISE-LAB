@@ -8,6 +8,7 @@ import { AdminHappeningsPage } from './AdminHappeningsPage'
 import { AdminHappeningsEditorPage } from './AdminHappeningsEditorPage'
 import { AdminUsersPage } from './AdminUsersPage'
 import { AdminTeamPage } from './AdminTeamPage'
+import { AdminSiteSettingsPage } from './AdminSiteSettingsPage'
 
 /**
  * The entire /admin/* subtree as one lazy-loaded chunk (see AppRouter.tsx).
@@ -27,6 +28,7 @@ export function AdminApp() {
           <Route path="happenings/:id" element={<AdminHappeningsEditorPage />} />
           <Route path="users" element={<AdminUsersPage />} />
           <Route path="team" element={<AdminTeamPage />} />
+          <Route path="settings" element={<AdminSiteSettingsPage />} />
         </Route>
       </Routes>
     </AdminAuthProvider>

@@ -1,3 +1,4 @@
+import { useSiteSettings, linkProps } from '@/lib/siteSettings'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -126,6 +127,7 @@ const SUPPORT_PILLARS = [
 /* ─── Component ─────────────────────────────────────────────────────────── */
 
 export function MicroEntrepreneurshipPage() {
+  const settings = useSiteSettings()
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false)
 
   useDocumentMeta({
@@ -187,15 +189,16 @@ export function MicroEntrepreneurshipPage() {
 
             <Reveal delay={0.26}>
               <div className="mt-10 flex flex-wrap gap-4">
-                <a
-                  href="https://redmarker.io/apply"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                {settings.microApplyVisible && (
+<a
+                  {...(settings.microApplyUrl ? linkProps(settings.microApplyUrl) : { href: '#' })}
+ onClick={settings.microApplyUrl ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
                   className="inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:bg-[#FF8A65] cursor-pointer"
                 >
                   Apply Now / رابطہ کریں
                   <ArrowRight className="h-4 w-4" />
                 </a>
+)}
                 <a
                   href="#bootcamp-faq"
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/20"
@@ -372,15 +375,16 @@ export function MicroEntrepreneurshipPage() {
                   If you run or want to grow a micro, small, or home-based business, this programme
                   is for you, regardless of your education level or location.
                 </p>
-                <a
-                  href="https://redmarker.io/apply"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                {settings.microApplyVisible && (
+<a
+                  {...(settings.microApplyUrl ? linkProps(settings.microApplyUrl) : { href: '#' })}
+ onClick={settings.microApplyUrl ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
                   className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:bg-[#FF8A65] cursor-pointer"
                 >
                   Apply Now / رابطہ کریں
                   <ArrowRight className="h-4 w-4" />
                 </a>
+)}
               </Reveal>
 
               <Reveal delay={0.1}>
@@ -503,15 +507,16 @@ export function MicroEntrepreneurshipPage() {
                   stage, any sector.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-4">
-                  <a
-                    href="https://redmarker.io/apply"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  {settings.microApplyVisible && (
+<a
+                    {...(settings.microApplyUrl ? linkProps(settings.microApplyUrl) : { href: '#' })}
+ onClick={settings.microApplyUrl ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
                     className="inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:bg-[#FF8A65] cursor-pointer"
                   >
                     Apply Now / رابطہ کریں
                     <ArrowRight className="h-4 w-4" />
                   </a>
+)}
                   <Link
                     to="/incubation"
                     className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur-xl transition-all hover:bg-white/20"

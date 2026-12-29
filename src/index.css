@@ -256,6 +256,12 @@
   color: #ffffff !important;
 }
 
+/* Announcement modal: near-opaque dark so the page behind doesn't bleed through */
+.wise-glass-shell [role='dialog'].wise-announcement-modal {
+  background: rgba(16, 10, 22, 0.97) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .wise-glass-shell .text-black,
 .wise-glass-shell .text-plum,
 .wise-glass-shell .text-gray-950,

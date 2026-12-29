@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { LayoutDashboard, LogOut, Menu, MessageCircle, Newspaper, Users, Users2, X } from 'lucide-react'
+import { LayoutDashboard, LogOut, Menu, MessageCircle, Newspaper, Users, Users2, X, Settings } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { WiseMark } from '@/components/WiseLabLogo'
 import { useAdminAuth } from '@/lib/auth/useAdminAuth'
@@ -18,6 +18,7 @@ export function AdminLayout() {
     { to: '/admin/wise-connect', label: 'WISE Connect', Icon: MessageCircle },
     { to: '/admin/happenings', label: 'Happenings', Icon: Newspaper },
     { to: '/admin/team', label: 'Team Members', Icon: Users2 },
+    { to: '/admin/settings', label: 'Site Settings', Icon: Settings },
     ...(isSuperAdmin ? [{ to: '/admin/users', label: 'Manage Admins', Icon: Users, end: false }] : []),
   ]
 
