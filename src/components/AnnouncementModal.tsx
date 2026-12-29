@@ -2,14 +2,16 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ArrowRight, Building2 } from 'lucide-react'
 import { ApplicationsClosedModal } from '@/components/ApplicationsClosedModal'
-import { useSiteSettings, linkProps } from '@/lib/siteSettings'
+import { useSiteSettings, useApplyItem, linkProps } from '@/lib/siteSettings'
 
 export function AnnouncementModal() {
   const settings = useSiteSettings()
+  const a = useApplyItem('announcement')
   const [closedOpen, setClosedOpen] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
+    if (!a.visible) return
     // Only show once per session so it doesn't annoy the user
     const hasSeenModal = sessionStorage.getItem('wise:seen-announcement')
     if (!hasSeenModal) {
@@ -20,10 +22,10 @@ export function AnnouncementModal() {
       }, 1500)
       return () => clearTimeout(timer)
     }
-  }, [])
+  }, [a.visible])
 
   // Applications are currently closed — hide the modal.
-  if (!settings.announcementVisible) return null
+  if (!a.visible) return null
 
   return (
     <>
@@ -90,8 +92,8 @@ export function AnnouncementModal() {
               <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
                 {(
                   <a
-                    {...(settings.announcementApplyUrl ? linkProps(settings.announcementApplyUrl) : { href: '#' })}
-                    onClick={(e) => { if (!settings.announcementApplyUrl) { e.preventDefault(); setClosedOpen(true) } setIsOpen(false) }}
+                    {...(a.url ? linkProps(a.url) : { href: '#' })}
+                    onClick={(e) => { if (!a.url) { e.preventDefault(); setClosedOpen(true) } setIsOpen(false) }}
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF8A65] px-8 py-3.5 text-sm font-semibold text-white transition-all hover:bg-[#FF8A65]/90 hover:shadow-lg hover:shadow-[#FF8A65]/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8A65]"
                   >
                     Apply Now / ابھی اپلائی کریں

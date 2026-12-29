@@ -1,4 +1,4 @@
-import { useSiteSettings, linkProps } from '@/lib/siteSettings'
+import { useApplyItem, linkProps } from '@/lib/siteSettings'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -127,7 +127,7 @@ const SUPPORT_PILLARS = [
 /* ─── Component ─────────────────────────────────────────────────────────── */
 
 export function MicroEntrepreneurshipPage() {
-  const settings = useSiteSettings()
+  const a = useApplyItem('micro')
   const [isApplyModalOpen, setIsApplyModalOpen] = useState(false)
 
   useDocumentMeta({
@@ -189,10 +189,10 @@ export function MicroEntrepreneurshipPage() {
 
             <Reveal delay={0.26}>
               <div className="mt-10 flex flex-wrap gap-4">
-                {settings.microApplyVisible && (
+                {a.visible && (
 <a
-                  {...(settings.microApplyUrl ? linkProps(settings.microApplyUrl) : { href: '#' })}
- onClick={settings.microApplyUrl ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
+                  {...(a.url ? linkProps(a.url) : { href: '#' })}
+ onClick={a.url ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
                   className="inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:bg-[#FF8A65] cursor-pointer"
                 >
                   Apply Now / رابطہ کریں
@@ -375,10 +375,10 @@ export function MicroEntrepreneurshipPage() {
                   If you run or want to grow a micro, small, or home-based business, this programme
                   is for you, regardless of your education level or location.
                 </p>
-                {settings.microApplyVisible && (
+                {a.visible && (
 <a
-                  {...(settings.microApplyUrl ? linkProps(settings.microApplyUrl) : { href: '#' })}
- onClick={settings.microApplyUrl ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
+                  {...(a.url ? linkProps(a.url) : { href: '#' })}
+ onClick={a.url ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
                   className="mt-8 inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:bg-[#FF8A65] cursor-pointer"
                 >
                   Apply Now / رابطہ کریں
@@ -507,10 +507,10 @@ export function MicroEntrepreneurshipPage() {
                   stage, any sector.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-4">
-                  {settings.microApplyVisible && (
+                  {a.visible && (
 <a
-                    {...(settings.microApplyUrl ? linkProps(settings.microApplyUrl) : { href: '#' })}
- onClick={settings.microApplyUrl ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
+                    {...(a.url ? linkProps(a.url) : { href: '#' })}
+ onClick={a.url ? undefined : (e) => { e.preventDefault(); setIsApplyModalOpen(true) }}
                     className="inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:bg-[#FF8A65] cursor-pointer"
                   >
                     Apply Now / رابطہ کریں

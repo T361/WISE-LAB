@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, ArrowDownRight } from 'lucide-react'
 import { CountUp } from '@/components/CountUp'
 import { ApplicationsClosedModal } from '@/components/ApplicationsClosedModal'
-import { useSiteSettings, linkProps } from '@/lib/siteSettings'
+import { useApplyItem, linkProps } from '@/lib/siteSettings'
 
 // ─── Pre-baked SVG path data (generated with opentype.js from Caveat Bold) ───
 const WORD_PATHS: Record<string, { totalWidth: number; viewH: number; letters: { char: string; d: string }[] }> = {
@@ -252,7 +252,7 @@ const HERO_HIGHLIGHTS = [
 ]
 
 export function PMBanner() {
-  const settings = useSiteSettings()
+  const a = useApplyItem('home')
   const [closedOpen, setClosedOpen] = useState(false)
   return (
     <>
@@ -334,10 +334,10 @@ export function PMBanner() {
               transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="mt-7 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start"
             >
-              {settings.homeApplyVisible && (
+              {a.visible && (
 <a
-                {...(settings.homeApplyUrl ? linkProps(settings.homeApplyUrl) : { href: '#' })}
-                onClick={settings.homeApplyUrl ? undefined : (e) => { e.preventDefault(); setClosedOpen(true) }}
+                {...(a.url ? linkProps(a.url) : { href: '#' })}
+                onClick={a.url ? undefined : (e) => { e.preventDefault(); setClosedOpen(true) }}
                 className="group inline-flex items-center gap-2 rounded-full border border-[#FFAB91]/40 bg-[#FF8A65]/90 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#FF8A65]/25 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:bg-[#FF8A65] hover:shadow-xl hover:shadow-[#FF8A65]/35"
               >
                 Apply Now

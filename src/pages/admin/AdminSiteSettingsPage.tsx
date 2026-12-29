@@ -13,12 +13,12 @@ type BoolKey = {
   [K in keyof SiteSettings]: SiteSettings[K] extends boolean ? K : never
 }[keyof SiteSettings]
 
-const TOGGLES: { key: BoolKey; url?: keyof SiteSettings; label: string; hint: string }[] = [
-  { key: 'announcementVisible', url: 'announcementApplyUrl', label: 'Announcement popup', hint: 'Popup shown once per visit on page load.' },
-  { key: 'floatingApplyVisible', url: 'floatingApplyUrl', label: 'Floating "Apply Now" button', hint: 'Bottom-left button on every public page.' },
-  { key: 'homeApplyVisible', url: 'homeApplyUrl', label: 'Home page "Apply Now"', hint: 'Button in the home page hero banner.' },
-  { key: 'microApplyVisible', url: 'microApplyUrl', label: 'Micro-Entrepreneurship page "Apply Now"', hint: 'All Apply buttons on that page.' },
-  { key: 'incubationApplyVisible', url: 'incubationApplyUrl', label: 'Incubation page "Apply Now"', hint: 'All Apply buttons on that page.' },
+const TOGGLES: { key: BoolKey; url?: keyof SiteSettings; sched?: 'announcement' | 'floating' | 'home' | 'micro' | 'incubation'; label: string; hint: string }[] = [
+  { key: 'announcementVisible', sched: 'announcement', url: 'announcementApplyUrl', label: 'Announcement popup', hint: 'Popup shown once per visit on page load.' },
+  { key: 'floatingApplyVisible', sched: 'floating', url: 'floatingApplyUrl', label: 'Floating "Apply Now" button', hint: 'Bottom-left button on every public page.' },
+  { key: 'homeApplyVisible', sched: 'home', url: 'homeApplyUrl', label: 'Home page "Apply Now"', hint: 'Button in the home page hero banner.' },
+  { key: 'microApplyVisible', sched: 'micro', url: 'microApplyUrl', label: 'Micro-Entrepreneurship page "Apply Now"', hint: 'All Apply buttons on that page.' },
+  { key: 'incubationApplyVisible', sched: 'incubation', url: 'incubationApplyUrl', label: 'Incubation page "Apply Now"', hint: 'All Apply buttons on that page.' },
 ]
 
 export function AdminSiteSettingsPage() {
@@ -81,6 +81,26 @@ export function AdminSiteSettingsPage() {
                 value={s[t.url] as string}
                 onChange={(e) => set(t.url as 'homeApplyUrl', e.target.value.trim())}
               />
+            )}
+            {t.sched && (
+              <div className="mt-3 grid grid-cols-1 items-end gap-3 md:grid-cols-3">
+                <label className="block min-w-0 text-xs font-medium text-plum/70">Show from (PKT)
+                  <Input type="datetime-local" className="mt-1 h-11 w-full text-sm" value={s[`${t.sched}StartAt` as keyof SiteSettings] as string}
+                    onChange={(e) => set(`${t.sched}StartAt` as 'homeStartAt', e.target.value)} />
+                </label>
+                <label className="block min-w-0 text-xs font-medium text-plum/70">Hide after (PKT)
+                  <Input type="datetime-local" className="mt-1 h-11 w-full text-sm" value={s[`${t.sched}EndAt` as keyof SiteSettings] as string}
+                    onChange={(e) => set(`${t.sched}EndAt` as 'homeEndAt', e.target.value)} />
+                </label>
+                <label className="block min-w-0 text-xs font-medium text-plum/70">After end date
+                  <select className="mt-1 h-11 w-full rounded-xl border border-input bg-white px-3 text-sm text-plum"
+                    value={s[`${t.sched}AfterEnd` as keyof SiteSettings] as string}
+                    onChange={(e) => set(`${t.sched}AfterEnd` as 'homeAfterEnd', e.target.value as 'hide' | 'closed')}>
+                    <option value="closed">Closed popup</option>
+                    <option value="hide">Hide completely</option>
+                  </select>
+                </label>
+              </div>
             )}
           </div>
         ))}

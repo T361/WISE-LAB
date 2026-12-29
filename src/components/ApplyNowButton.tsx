@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { ApplicationsClosedModal } from '@/components/ApplicationsClosedModal'
-import { useSiteSettings, linkProps } from '@/lib/siteSettings'
+import { useApplyItem, linkProps } from '@/lib/siteSettings'
 import { usePrefersReducedMotion } from '@/lib/useTrackState'
 
 /**
@@ -12,7 +12,7 @@ import { usePrefersReducedMotion } from '@/lib/useTrackState'
  */
 
 export function ApplyNowButton() {
-  const settings = useSiteSettings()
+  const a = useApplyItem('floating')
   const reduce = usePrefersReducedMotion()
   const [isOpen, setIsOpen] = useState(false)
 
@@ -36,7 +36,7 @@ export function ApplyNowButton() {
   }, [])
 
   // Applications are currently closed — hide the launcher.
-  if (!settings.floatingApplyVisible) return null
+  if (!a.visible) return null
   return (
     <>
       {/* Wrapper to hold the button and the pulse effect */}
@@ -52,8 +52,8 @@ export function ApplyNowButton() {
 
         {/* Actual Button */}
         <a
-          {...(settings.floatingApplyUrl ? linkProps(settings.floatingApplyUrl) : { href: '#' })}
-          onClick={settings.floatingApplyUrl ? undefined : (e) => { e.preventDefault(); setIsOpen(true) }}
+          {...(a.url ? linkProps(a.url) : { href: '#' })}
+          onClick={a.url ? undefined : (e) => { e.preventDefault(); setIsOpen(true) }}
           className="relative flex h-12 items-center gap-2 rounded-full bg-[#6C1D7A] px-5 text-white shadow-lg shadow-[#6C1D7A]/30 transition-all hover:-translate-y-1 hover:bg-[#6C1D7A]/90 hover:shadow-xl hover:shadow-[#6C1D7A]/40"
           aria-label="Apply Now"
         >
